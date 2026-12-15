@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens: "Kashmir luxe, marketplace clarity".
+  Warm ivory canvas, walnut ink, saffron-gold accents, chinar-burgundy for emphasis.
+  Product surfaces stay clean white so photography carries the colour.
+*/
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 24 30% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 30% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 30% 11%;
+    --primary: 22 45% 15%;
+    --primary-foreground: 40 60% 97%;
+    --secondary: 352 58% 32%;
+    --secondary-foreground: 40 60% 97%;
+    --muted: 38 30% 93%;
+    --muted-foreground: 24 12% 38%;
+    --accent: 38 70% 36%;
+    --accent-foreground: 40 60% 97%;
+    --destructive: 0 68% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 145 63% 28%;
+    --whatsapp: 142 70% 41%;
+    --gold: 38 70% 38%;
+    --gold-light: 42 82% 60%;
+    --gold-dark: 34 62% 26%;
+    --border: 34 22% 87%;
+    --input: 34 22% 82%;
+    --ring: 38 70% 38%;
+    --radius: 0.875rem;
+    --gradient-gold: linear-gradient(135deg, hsl(42 82% 62%), hsl(38 70% 42%) 55%, hsl(34 62% 30%));
+    --shadow-luxe: 0 18px 40px -18px hsl(22 45% 15% / 0.35);
+    --header-h: 3.5rem;
+    --bottom-nav-h: 3.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'kern', 'liga';
+  }
+  ::selection {
+    background-color: hsl(var(--gold) / 0.25);
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Headings: Inter, tight and bold, marketplace style */
+  .font-display {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  /* Brand moments only (logo, hero): Kashmiri-luxe serif */
+  .font-brand {
+    font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+    letter-spacing: 0;
+  }
+  /* kept for the admin screens */
+  .font-serif-display {
+    font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gold-gradient {
+    background-image: var(--gradient-gold);
+  }
+  .shadow-luxe {
+    box-shadow: var(--shadow-luxe);
+  }
+  .gold-rule {
+    position: relative;
+  }
+  .gold-rule::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.5rem;
+    height: 2px;
+    width: 3.5rem;
+    border-radius: 9999px;
+    background: var(--gradient-gold);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Horizontal rails that bleed to the screen edge on mobile */
+  .rail {
+    @apply no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth;
+    scroll-padding-inline: 1rem;
+  }
+  .rail > * {
+    @apply snap-start;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* Space so the fixed mobile bottom bar never covers content */
+  .pb-bottom-nav {
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 1024px) {
+    .pb-bottom-nav {
+      padding-bottom: 0;
+    }
+  }
+  /* Micro-interactions */
+  .press {
+    transition: transform 120ms ease;
+  }
+  .press:active {
+    transform: scale(0.96);
+  }
+  .animate-heart-pop {
+    animation: heart-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  .animate-snackbar-in {
+    animation: snackbar-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* Skeleton shimmer for loading states */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--muted));
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.6), transparent);
+    animation: shimmer 1.2s infinite;
+  }
+  .animate-fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out both;
+  }
+  .delay-150 {
+    animation-delay: 150ms;
+  }
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+  /* Page enter: every route fades up slightly (app/template.tsx) */
+  /* Opacity only: a transform here would break position:fixed bars inside pages. */
+  .page-enter {
+    animation: page-enter 260ms ease-out backwards;
+  }
+  /* Bottom-tab icon bounce when it becomes active */
+  .tab-pop {
+    animation: tab-pop 360ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  /* Product cards: lift on hover (desktop), press on tap (mobile) */
+  .card-lift {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  @media (hover: hover) {
+    .card-lift:hover {
+      transform: translateY(-3px);
+    }
+  }
+  .card-lift:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tab-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22) translateY(-2px); }
+  100% { transform: scale(1); }
+}
+
+@keyframes nav-progress {
+  0% { transform: scaleX(0); }
+  20% { transform: scaleX(0.35); }
+  60% { transform: scaleX(0.7); }
+  100% { transform: scaleX(0.92); }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes snackbar-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
