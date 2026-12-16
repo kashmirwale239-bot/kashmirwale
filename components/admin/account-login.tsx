@@ -95,12 +95,12 @@ export function AccountLogin() {
         const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { shop_name: shopName, whatsapp_number: digits } },
+          options: { data: { shop_name: shopName, whatsapp_number: digits }, emailRedirectTo: `${window.location.origin}/admin` },
         });
         if (signUpError) {
           setError(
             signUpError.message.includes('already registered')
-              ? 'An account with this email already exists — try signing in.'
+              ? 'An account with this email already exists. Try signing in.'
               : signUpError.message
           );
           return;
