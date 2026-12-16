@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
+// On Vercel, fall back to the project's production address when NEXT_PUBLIC_SITE_URL is not set,
+// so links in WhatsApp messages, the sitemap and share buttons never point at localhost.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+
 const nextConfig = {
+  env: {
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : ''),
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },
