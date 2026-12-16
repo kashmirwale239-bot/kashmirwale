@@ -101,7 +101,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="lg:mt-4 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <ProductGallery images={product.images?.length ? product.images : [product.image]} alt={altText} />
+            <ProductGallery images={product.images?.length ? product.images : [product.image]} alt={altText} closeups={isFood ? 'food' : 'clothing'} />
           </div>
 
           <div className="px-4 pt-4 sm:px-0 lg:pt-0">
