@@ -225,7 +225,7 @@ export default async function HomePage() {
               cotton for everyday wear and silk, georgette and chanderi for festivals and weddings.
             </p>
             <p>
-              Every order is covered by Kashmirwale Protect: you pay Kashmirwale (or pay cash on
+              Every order is covered by KashmirWale Protect: you pay KashmirWale (or pay cash on
               delivery), and the seller is paid only after your 7-day return window closes. You can
               still chat with any seller on WhatsApp and ask for a video of the actual piece. We ship
               across India from {siteConfig.shipsFrom}, and internationally on request.

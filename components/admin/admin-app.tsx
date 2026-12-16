@@ -38,7 +38,7 @@ function NoDatabase() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[hsl(40_20%_96%)] p-4 font-sans">
       <div className="w-full max-w-md">
-        <Link href="/" className="font-brand text-3xl font-semibold">Kashmirwale</Link>
+        <Link href="/" className="font-brand text-3xl font-semibold">KashmirWale</Link>
         <p className="mt-3 text-sm text-muted-foreground">
           Logins start working once the database is connected. Until then, try the dashboards with sample data. Nothing you do here is saved.
         </p>

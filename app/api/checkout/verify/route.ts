@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Called by the browser after Razorpay reports success. The order is marked paid
- * (money held by Kashmirwale) only if the signature is valid AND Razorpay itself says
+ * (money held by KashmirWale) only if the signature is valid AND Razorpay itself says
  * the payment order belongs to this checkout and is paid.
  */
 export async function POST(request: Request) {

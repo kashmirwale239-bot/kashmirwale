@@ -172,7 +172,7 @@ export default async function ProductPage({ params }: Props) {
                 <span>
                   <span className="font-medium">{PROTECT.name}</span>
                   <span className="block text-muted-foreground">
-                    Pay on delivery, or pay online and Kashmirwale holds the money until your return window closes. {isFood ? `Damaged or spoiled? Report within ${PROTECT.damageHours} hours for a refund.` : `${PROTECT.returnDays}-day returns, and a full refund if it is not hand work as listed.`}{' '}
+                    Pay on delivery, or pay online and KashmirWale holds the money until your return window closes. {isFood ? `Damaged or spoiled? Report within ${PROTECT.damageHours} hours for a refund.` : `${PROTECT.returnDays}-day returns, and a full refund if it is not hand work as listed.`}{' '}
                     <Link href="/protect" className="font-medium text-accent underline">How it works</Link>
                   </span>
                 </span>
@@ -219,7 +219,7 @@ export default async function ProductPage({ params }: Props) {
                     },
                 {
                   q: 'How ordering works',
-                  a: `Tap “Buy now”, enter your address and pay online or choose cash on delivery. The seller ships with tracking. Paid online? Kashmirwale holds the money until your ${PROTECT.returnDays}-day return window closes. Cash on delivery? Check the parcel, then pay the courier. Want to see the actual piece first? Tap “Ask for a video” and the seller sends one on WhatsApp.`,
+                  a: `Tap “Buy now”, enter your address and pay online or choose cash on delivery. The seller ships with tracking. Paid online? KashmirWale holds the money until your ${PROTECT.returnDays}-day return window closes. Cash on delivery? Check the parcel, then pay the courier. Want to see the actual piece first? Tap “Ask for a video” and the seller sends one on WhatsApp.`,
                 },
               ].map((f) => (
                 <details key={f.q} className="group py-3.5">

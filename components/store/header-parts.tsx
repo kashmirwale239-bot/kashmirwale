@@ -139,7 +139,7 @@ export function MenuSheet({ categories }: { categories: NavCategory[] }) {
             <Package className="h-4 w-4" aria-hidden /> My orders
           </Link>
           <Link href="/protect" onClick={close} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-muted">
-            <ShieldCheck className="h-4 w-4 text-accent" aria-hidden /> Kashmirwale Protect
+            <ShieldCheck className="h-4 w-4 text-accent" aria-hidden /> KashmirWale Protect
           </Link>
           <Link href="/admin" onClick={close} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-muted">
             <Store className="h-4 w-4" aria-hidden /> Sell on {siteConfig.name}

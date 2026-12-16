@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'How is payment handled?',
-    a: 'You pay Kashmirwale at checkout (UPI, card or net banking), or pay cash on delivery in India on orders up to ₹15,000. With cash on delivery you pay the seller’s courier after you see the parcel. When you pay online, Kashmirwale holds your money until your 7-day return window closes, then pays the seller. Never pay a seller in advance outside checkout, and we never ask for card details over chat.',
+    a: 'You pay KashmirWale at checkout (UPI, card or net banking), or pay cash on delivery in India on orders up to ₹15,000. With cash on delivery you pay the seller’s courier after you see the parcel. When you pay online, KashmirWale holds your money until your 7-day return window closes, then pays the seller. Never pay a seller in advance outside checkout, and we never ask for card details over chat.',
   },
   {
     q: 'How long does shipping take?',
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: 'Can I exchange or return a suit?',
-    a: 'Yes. Open your order page and tap “Return or report a problem” within 7 days of delivery. Suits must be unworn and unwashed, with tags. If a piece sold as hand-embroidered is machine work, you get a full refund within 30 days. See Kashmirwale Protect for details.',
+    a: 'Yes. Open your order page and tap “Return or report a problem” within 7 days of delivery. Suits must be unworn and unwashed, with tags. If a piece sold as hand-embroidered is machine work, you get a full refund within 30 days. See KashmirWale Protect for details.',
   },
   {
     q: 'How do I choose the right size?',

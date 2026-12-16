@@ -1,10 +1,10 @@
 /**
- * Kashmirwale Protect: the platform-backed promise behind every checkout order.
+ * KashmirWale Protect: the platform-backed promise behind every checkout order.
  *
  * Why it exists: in the 100-buyer panel, 93 of 100 passed because of trust. They would
  * not pay a stranger on WhatsApp with returns "agreed with the seller". Protect moves the
- * money and the promise to Kashmirwale: buyers pay Kashmirwale (or pay cash on delivery),
- * Kashmirwale holds the money until the return window closes, and one written policy
+ * money and the promise to KashmirWale: buyers pay KashmirWale (or pay cash on delivery),
+ * KashmirWale holds the money until the return window closes, and one written policy
  * applies to every seller.
  *
  * Every rule lives here so the policy page, checkout, server routes and the owner panel
@@ -12,7 +12,7 @@
  */
 
 export const PROTECT = {
-  name: 'Kashmirwale Protect',
+  name: 'KashmirWale Protect',
   /** Days after delivery to ask for a return (size, fit, not as shown). */
   returnDays: 7,
   /** Days after delivery to claim "this is not hand-embroidered as listed": full refund. */
@@ -27,7 +27,7 @@ export const PROTECT = {
   freeDeliveryFrom: 5000,
   deliveryFee: 99,
   /**
-   * Kashmirwale's commission on each seller order, kept when the payout is released.
+   * KashmirWale's commission on each seller order, kept when the payout is released.
    * NOT DECIDED YET (founder/CFO): change it here; it is shown only in the owner panel.
    */
   commissionRate: 0.1,
@@ -94,7 +94,7 @@ export const STATUS_LABEL: Record<ProtectStatus, string> = {
 
 export const PAYMENT_LABEL: Record<PaymentStatus, string> = {
   pending: 'Not paid yet',
-  held: 'Held by Kashmirwale',
+  held: 'Held by KashmirWale',
   collected: 'Paid to seller (cash)',
   released: 'Settled with seller',
   refunded: 'Refunded',
@@ -134,7 +134,7 @@ export function returnWindow(o: Pick<ProtectOrder, 'status' | 'delivered_at'>, n
 
 /**
  * Settling with the seller is due once the order is delivered and the return window has closed:
- * online ('held'): Kashmirwale pays the seller; cash on delivery ('collected'): the seller pays Kashmirwale its commission.
+ * online ('held'): KashmirWale pays the seller; cash on delivery ('collected'): the seller pays KashmirWale its commission.
  */
 export function payoutDue(o: Pick<ProtectOrder, 'status' | 'payment_status' | 'delivered_at'>, now = Date.now()): boolean {
   if ((o.payment_status !== 'held' && o.payment_status !== 'collected') || o.status !== 'delivered' || !o.delivered_at) return false;

@@ -14,7 +14,7 @@ export default function CheckoutPage() {
     <SiteChrome>
       <Container className="pb-28 pt-5 lg:pb-12">
         <h1 className="font-display text-[28px] font-semibold sm:text-4xl">Checkout</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Protected by Kashmirwale: your money is held until your return window closes.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Protected by KashmirWale: your money is held until your return window closes.</p>
         <div className="mt-5">
           <Suspense fallback={<div className="shimmer h-96 rounded-2xl" />}>
             <CheckoutView />

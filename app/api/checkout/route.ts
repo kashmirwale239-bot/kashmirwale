@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     const qty = Math.min(20, Math.max(1, Math.floor(Number(r.qty) || 1)));
     const unit = p.variants?.find((v) => v.label === option)?.price ?? p.price;
     const key = p.vendor_id ?? 'platform';
-    if (!groups.has(key)) groups.set(key, { vendorId: p.vendor_id, seller: p.vendor_shop_name || 'Kashmirwale', items: [], lines: [] });
+    if (!groups.has(key)) groups.set(key, { vendorId: p.vendor_id, seller: p.vendor_shop_name || 'KashmirWale', items: [], lines: [] });
     const g = groups.get(key)!;
     g.items.push({ slug: p.slug, option, qty });
     g.lines.push({ slug: p.slug, code: p.code, name: p.name, option, qty, unit, image: p.image });

@@ -21,7 +21,7 @@ export function MyOrders() {
       <div className="rounded-2xl border border-dashed px-6 py-14 text-center">
         <PackageSearch className="mx-auto h-12 w-12 text-muted-foreground" aria-hidden />
         <p className="mt-3 text-lg font-semibold">No orders on this device yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">Orders you place with Kashmirwale Protect show up here.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Orders you place with KashmirWale Protect show up here.</p>
         <Link href="/shop" className="press mt-5 inline-flex h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground">Start shopping</Link>
       </div>
     );
@@ -89,7 +89,7 @@ export function OrderView({ refCode }: { refCode: string }) {
         <PackageSearch className="mx-auto h-12 w-12 text-muted-foreground" aria-hidden />
         <p className="mt-3 text-lg font-semibold">We could not open order {refCode}</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Open it from the link in your confirmation, or message us with the order number.</p>
-        <a href={buildWhatsAppGeneralLink(`Hello Kashmirwale! I need help with order ${refCode}.`)} target="_blank" rel="noopener noreferrer" className="press mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-whatsapp px-5 text-sm font-semibold text-white">
+        <a href={buildWhatsAppGeneralLink(`Hello KashmirWale! I need help with order ${refCode}.`)} target="_blank" rel="noopener noreferrer" className="press mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-whatsapp px-5 text-sm font-semibold text-white">
           <MessageCircle className="h-4 w-4" aria-hidden /> Get help on WhatsApp
         </a>
       </div>
@@ -189,7 +189,7 @@ export function OrderView({ refCode }: { refCode: string }) {
       </section>
 
       <a
-        href={buildWhatsAppGeneralLink(`Hello Kashmirwale! I have a question about order ${order.ref}.`)}
+        href={buildWhatsAppGeneralLink(`Hello KashmirWale! I have a question about order ${order.ref}.`)}
         target="_blank"
         rel="noopener noreferrer"
         className="press flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-whatsapp text-sm font-semibold text-whatsapp"
@@ -209,10 +209,10 @@ function MoneyCard({ order, until }: { order: ProtectOrder; until: Date | null }
     const { payment_method: m, payment_status: s } = order;
     if (s === 'refunded') return `${amount} has been refunded to you.`;
     if (s === 'released') return m === 'cod' ? 'Your return window has closed. Thank you for shopping.' : `Your return window has closed and ${order.seller_name} has been paid. Thank you for shopping.`;
-    if (s === 'collected') return `You paid ${amount} on delivery.${until ? ` You can still ask for a return until ${until.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.` : ''} If a return is accepted, the seller refunds you by UPI or bank transfer. If they have not within ${PROTECT.refundBusinessDays} business days, Kashmirwale refunds you itself.`;
+    if (s === 'collected') return `You paid ${amount} on delivery.${until ? ` You can still ask for a return until ${until.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.` : ''} If a return is accepted, the seller refunds you by UPI or bank transfer. If they have not within ${PROTECT.refundBusinessDays} business days, KashmirWale refunds you itself.`;
     if (m === 'online' && s === 'pending') return 'Waiting for your payment. If money left your account, it will show here within a few minutes.';
     if (m === 'cod' && s === 'pending') return `Pay ${amount} in cash or UPI when the parcel arrives. Open and check it first.`;
-    return `${amount} is held by Kashmirwale, not the seller.${until ? ` ${order.seller_name} is paid only after your return window closes on ${until.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.` : ' The seller is paid only after your return window closes.'}`;
+    return `${amount} is held by KashmirWale, not the seller.${until ? ` ${order.seller_name} is paid only after your return window closes on ${until.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.` : ' The seller is paid only after your return window closes.'}`;
   })();
   return (
     <section className="rounded-2xl border border-accent/30 bg-accent/[0.06] p-4">

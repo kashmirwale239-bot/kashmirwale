@@ -14,7 +14,7 @@ import { PROTECT, deliveryFee } from '@/lib/protect';
 
 /**
  * The cart. Items are grouped by seller (each seller ships their own parcel). One
- * "Checkout" pays for everything through Kashmirwale Protect; ordering a seller's items
+ * "Checkout" pays for everything through KashmirWale Protect; ordering a seller's items
  * on WhatsApp is still offered, as a secondary option.
  */
 export function CartView() {
@@ -65,7 +65,7 @@ export function CartView() {
       <div className="rounded-2xl border border-dashed px-6 py-14 text-center">
         <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" aria-hidden />
         <p className="mt-3 text-lg font-semibold">Your cart is empty</p>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Add suits, saffron or dry fruits, then check out once. Pay on delivery, or pay online with Kashmirwale Protect.</p>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Add suits, saffron or dry fruits, then check out once. Pay on delivery, or pay online with KashmirWale Protect.</p>
         <Link href="/shop" className="press mt-5 inline-flex h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground">
           Start shopping
         </Link>
@@ -79,7 +79,7 @@ export function CartView() {
     const key = l.p.vendor_id ?? 'platform';
     let g = groups.find((x) => x.key === key);
     if (!g) {
-      g = { key, name: l.p.vendor_shop_name ?? 'Kashmirwale', verified: !!l.p.vendor_verified, store: l.p.vendor_store_slug, lines: [] };
+      g = { key, name: l.p.vendor_shop_name ?? 'KashmirWale', verified: !!l.p.vendor_verified, store: l.p.vendor_store_slug, lines: [] };
       groups.push(g);
     }
     g.lines.push(l);
@@ -161,7 +161,7 @@ export function CartView() {
                     showSnackbar(`Sent to ${g.name} on WhatsApp`);
                   }}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-whatsapp"
-                  title="Orders placed on WhatsApp are not covered by Kashmirwale Protect"
+                  title="Orders placed on WhatsApp are not covered by KashmirWale Protect"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden /> Order on WhatsApp instead
                 </a>

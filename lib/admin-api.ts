@@ -72,7 +72,7 @@ export interface AdminApi {
   setVendorStatus(id: string, status: VendorStatus): Promise<void>;
   setVendorVerified(id: string, verified: boolean): Promise<void>;
   setOrderStatus(id: string, status: OrderStatus): Promise<void>;
-  /** Kashmirwale Protect checkout orders (buyer details included: owner and the order's seller only). */
+  /** KashmirWale Protect checkout orders (buyer details included: owner and the order's seller only). */
   listProtectOrders(vendorId?: string): Promise<ProtectOrder[]>;
   setProtectStatus(id: string, status: ProtectStatus, tracking?: string): Promise<void>;
   /** Owner only: pay the seller ('released') or the buyer back ('refunded'). */
@@ -399,7 +399,7 @@ function seedDemo() {
       id: `demo-k-${i}`,
       ref: `KW-${5008 - i}`,
       vendor_id: p.vendor_id,
-      seller_name: vendor?.shop_name ?? 'Kashmirwale',
+      seller_name: vendor?.shop_name ?? 'KashmirWale',
       lines: [{ slug: p.slug, code: p.code, name: p.name, option: pack?.label ?? 'M', qty, unit, image: p.image }],
       items_total: items,
       delivery_fee: fee,

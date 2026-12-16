@@ -109,7 +109,7 @@ export function CheckoutView() {
     const m = new Map<string, { seller: string; lines: Line[] }>();
     for (const l of lines) {
       const k = l.p.vendor_id ?? 'platform';
-      if (!m.has(k)) m.set(k, { seller: l.p.vendor_shop_name || 'Kashmirwale', lines: [] });
+      if (!m.has(k)) m.set(k, { seller: l.p.vendor_shop_name || 'KashmirWale', lines: [] });
       m.get(k)!.lines.push(l);
     }
     return Array.from(m.values()).map((g) => {
@@ -201,7 +201,7 @@ export function CheckoutView() {
         order_id: d.pay.orderId,
         amount: Math.round(d.pay.amount * 100),
         currency: 'INR',
-        name: 'Kashmirwale',
+        name: 'KashmirWale',
         description: `${PROTECT.name}: ${placed.map((p) => p.ref).join(', ')}`,
         prefill: { name: buyer.name, contact: `+91${normalizeIndianPhone(buyer.phone)}`, email: buyer.email || undefined },
         theme: { color: '#7a2e2e' },
@@ -331,7 +331,7 @@ export function CheckoutView() {
               onSelect={() => setPayment('online')}
               icon={Smartphone}
               title="Pay online: UPI, card or net banking"
-              text={onlineOk ? 'Your money is held by Kashmirwale, not the seller, until your return window closes.' : 'Coming soon. Choose cash on delivery for now.'}
+              text={onlineOk ? 'Your money is held by KashmirWale, not the seller, until your return window closes.' : 'Coming soon. Choose cash on delivery for now.'}
               tag={onlineOk ? 'Recommended' : undefined}
             />
             <PayOption
@@ -340,7 +340,7 @@ export function CheckoutView() {
               onSelect={() => setPayment('cod')}
               icon={Banknote}
               title="Cash on delivery"
-              text={codOk ? 'Pay the courier in cash or UPI when the parcel reaches you. Check it before you pay. Returns are refunded, guaranteed by Kashmirwale.' : `Available for orders up to ${formatPrice(PROTECT.codLimit)} per seller, in India.`}
+              text={codOk ? 'Pay the courier in cash or UPI when the parcel reaches you. Check it before you pay. Returns are refunded, guaranteed by KashmirWale.' : `Available for orders up to ${formatPrice(PROTECT.codLimit)} per seller, in India.`}
             />
           </div>
           {errors.payment && <p className="mt-2 text-xs font-medium text-destructive">{errors.payment}</p>}

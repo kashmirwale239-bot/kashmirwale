@@ -47,7 +47,7 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
     ? `/checkout?buy=${encodeURIComponent(`${slug}|${size}|${qty}`)}`
     : orderHref(slug, { kind: 'enquiry', source: 'pdp' });
   const videoHref = buildWhatsAppGeneralLink(
-    `Hello${shopName ? ` ${shopName}` : ''}! Before I order on Kashmirwale, could you send a short video of the actual piece${department === 'clothing' ? ', including the back of the embroidery' : ''}?\n\n${name}${code ? ` (${code})` : ''}${size ? `\n${hasVariants ? 'Pack' : 'Size'}: ${size}` : ''}\n${url}`,
+    `Hello${shopName ? ` ${shopName}` : ''}! Before I order on KashmirWale, could you send a short video of the actual piece${department === 'clothing' ? ', including the back of the embroidery' : ''}?\n\n${name}${code ? ` (${code})` : ''}${size ? `\n${hasVariants ? 'Pack' : 'Size'}: ${size}` : ''}\n${url}`,
     vendorWhatsapp
   );
 
@@ -214,7 +214,7 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
         </button>
       </div>
       <p className="mt-3 hidden text-xs text-muted-foreground lg:block">
-        Pay on delivery after you check the parcel, or pay online and Kashmirwale holds your money until your return window closes.
+        Pay on delivery after you check the parcel, or pay online and KashmirWale holds your money until your return window closes.
       </p>
 
       {/* Mobile sticky bar */}

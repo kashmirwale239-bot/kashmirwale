@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { formatPrice } from '@/lib/whatsapp';
 
 export const PROTECT_POINTS = [
-  { title: 'Pay online: held by Kashmirwale', text: 'When you pay online, you pay us, not the seller. The seller is paid only after your return window closes.' },
+  { title: 'Pay online: held by KashmirWale', text: 'When you pay online, you pay us, not the seller. The seller is paid only after your return window closes.' },
   { title: `${PROTECT.returnDays}-day returns, one policy`, text: 'Not as shown, or the size is wrong? Return it. The same rules for every seller.' },
   { title: 'Hand work, or your money back', text: `If a piece sold as hand-embroidered is machine work, you get a full refund within ${PROTECT.authenticityDays} days.` },
   { title: 'Or pay on delivery', text: `Check the parcel, then pay the courier. On orders up to ${formatPrice(PROTECT.codLimit)} in India.` },

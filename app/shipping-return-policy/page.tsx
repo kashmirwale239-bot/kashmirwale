@@ -12,14 +12,14 @@ const legal = createLegalPage(
   {
     title: 'Shipping & Return Policy',
     updated: 'December 2026',
-    intro: `Every order placed through checkout on ${siteConfig.name} is covered by ${PROTECT.name}: pay on delivery after you see the parcel, or pay online and Kashmirwale holds your money until your return window closes. The same rules apply to every seller. The short version is on the ${PROTECT.name} page (/protect).`,
+    intro: `Every order placed through checkout on ${siteConfig.name} is covered by ${PROTECT.name}: pay on delivery after you see the parcel, or pay online and KashmirWale holds your money until your return window closes. The same rules apply to every seller. The short version is on the ${PROTECT.name} page (/protect).`,
     sections: [
       {
         heading: 'Shipping within India',
         body: [
           `Sellers dispatch within ${siteConfig.delivery.dispatchDays} working days, and most orders arrive in ${siteConfig.delivery.india}. Your order page shows the courier and tracking number as soon as the parcel leaves.`,
           `Delivery is free on orders from ${formatPrice(PROTECT.freeDeliveryFrom)} per seller. Below that, delivery costs ${formatPrice(PROTECT.deliveryFee)}, shown before you pay.`,
-          `Cash on delivery is available in India for orders up to ${formatPrice(PROTECT.codLimit)} per seller. You pay the seller's courier in cash or by UPI. If a cash-on-delivery order is returned, the seller refunds you by UPI or bank transfer. If the seller has not refunded you within ${PROTECT.refundBusinessDays} business days of the return reaching them, Kashmirwale refunds you itself.`,
+          `Cash on delivery is available in India for orders up to ${formatPrice(PROTECT.codLimit)} per seller. You pay the seller's courier in cash or by UPI. If a cash-on-delivery order is returned, the seller refunds you by UPI or bank transfer. If the seller has not refunded you within ${PROTECT.refundBusinessDays} business days of the return reaching them, KashmirWale refunds you itself.`,
         ],
       },
       {

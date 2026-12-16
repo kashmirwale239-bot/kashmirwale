@@ -92,7 +92,7 @@ export function ProductGrid({ products, priorityCount = 4 }: { products: Product
 }
 
 const TRUST = [
-  { icon: ShieldCheck, title: 'Kashmirwale Protect', text: '7-day returns on every order', href: '/protect' },
+  { icon: ShieldCheck, title: 'KashmirWale Protect', text: '7-day returns on every order', href: '/protect' },
   { icon: RotateCcw, title: '7-day easy returns', text: 'One policy for every seller', href: '/protect' },
   { icon: Banknote, title: 'Cash on delivery', text: 'Check it, then pay', href: '/protect' },
   { icon: BadgeCheck, title: 'Every listing reviewed', text: 'Hand or machine work, labelled', href: '/our-story' },

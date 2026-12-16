@@ -86,7 +86,7 @@ function Approved({ api, me, onSignOut, banner }: { api: AdminApi; me: Account; 
 
       {tab === 'orders' && (
         <div className="space-y-4">
-          <PageHeader title="Orders" subtitle="Confirm, ship with tracking, and mark delivered. Kashmirwale holds the buyer's payment and pays you after the return window." />
+          <PageHeader title="Orders" subtitle="Confirm, ship with tracking, and mark delivered. KashmirWale holds the buyer's payment and pays you after the return window." />
           {loading ? <ListSkeleton /> : (
             <>
               <ProtectOrdersView api={api} orders={protect} role="seller" onChanged={done} />

@@ -145,7 +145,7 @@ export function OwnerPanel({ api, me, onSignOut, banner }: { api: AdminApi; me: 
 
       {tab === 'orders' && (
         <div className="space-y-4">
-          <PageHeader title="Orders" subtitle="Kashmirwale Protect orders across all sellers: returns, refunds and seller payouts." />
+          <PageHeader title="Orders" subtitle="KashmirWale Protect orders across all sellers: returns, refunds and seller payouts." />
           {loading ? <ListSkeleton /> : (
             <>
               <ProtectOrdersView api={api} orders={protect} role="owner" onChanged={done} sellerWhatsapp={new Map(accounts.map((a) => [a.id, a.whatsapp_number]))} />

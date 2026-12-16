@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { demoReason, getAllProducts } from './catalog';
 
 /**
- * Server-only helpers for Kashmirwale Protect.
+ * Server-only helpers for KashmirWale Protect.
  *
  * Online payment needs three server settings (never NEXT_PUBLIC):
  *   RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET   from the Razorpay dashboard
