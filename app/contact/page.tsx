@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'How is payment handled?',
-    a: 'You pay Kashmirwale at checkout (UPI, card or net banking), or pay cash on delivery in India on orders up to ₹15,000. Kashmirwale holds your money until your 7-day return window closes, then pays the seller. Never pay a seller directly, and we never ask for card details over chat.',
+    a: 'You pay Kashmirwale at checkout (UPI, card or net banking), or pay cash on delivery in India on orders up to ₹15,000. With cash on delivery you pay the seller’s courier after you see the parcel. When you pay online, Kashmirwale holds your money until your 7-day return window closes, then pays the seller. Never pay a seller in advance outside checkout, and we never ask for card details over chat.',
   },
   {
     q: 'How long does shipping take?',

@@ -208,7 +208,8 @@ function MoneyCard({ order, until }: { order: ProtectOrder; until: Date | null }
   const text = (() => {
     const { payment_method: m, payment_status: s } = order;
     if (s === 'refunded') return `${amount} has been refunded to you.`;
-    if (s === 'released') return `Your return window has closed and ${order.seller_name} has been paid. Thank you for shopping.`;
+    if (s === 'released') return m === 'cod' ? 'Your return window has closed. Thank you for shopping.' : `Your return window has closed and ${order.seller_name} has been paid. Thank you for shopping.`;
+    if (s === 'collected') return `You paid ${amount} on delivery.${until ? ` You can still ask for a return until ${until.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.` : ''} If a return is accepted, the seller refunds you by UPI or bank transfer and Kashmirwale follows it up until you have your money.`;
     if (m === 'online' && s === 'pending') return 'Waiting for your payment. If money left your account, it will show here within a few minutes.';
     if (m === 'cod' && s === 'pending') return `Pay ${amount} in cash or UPI when the parcel arrives. Open and check it first.`;
     return `${amount} is held by Kashmirwale, not the seller.${until ? ` ${order.seller_name} is paid only after your return window closes on ${until.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.` : ' The seller is paid only after your return window closes.'}`;

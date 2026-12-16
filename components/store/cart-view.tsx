@@ -65,7 +65,7 @@ export function CartView() {
       <div className="rounded-2xl border border-dashed px-6 py-14 text-center">
         <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" aria-hidden />
         <p className="mt-3 text-lg font-semibold">Your cart is empty</p>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Add suits, saffron or dry fruits, then check out once. Your money is held by Kashmirwale until delivery.</p>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Add suits, saffron or dry fruits, then check out once. Pay on delivery, or pay online with Kashmirwale Protect.</p>
         <Link href="/shop" className="press mt-5 inline-flex h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground">
           Start shopping
         </Link>

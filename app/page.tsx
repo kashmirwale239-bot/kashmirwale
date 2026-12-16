@@ -96,7 +96,7 @@ export default async function HomePage() {
             </h1>
             <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.75)] sm:text-base">
               Hand-embroidered suits, Pampore saffron and Kashmiri dry fruits from verified sellers in the
-              valley. Every listing is reviewed, and your money is held by Kashmirwale until delivery.
+              valley. Every listing is reviewed, and you can pay on delivery.
             </p>
             <div className="mt-5 flex gap-2.5">
               <Link href="/shop" className="press inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-white px-5 text-sm font-semibold text-foreground">

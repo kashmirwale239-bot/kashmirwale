@@ -7,7 +7,7 @@ export const siteConfig = {
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || process.env.NEXT_PUBLIC_SITE_NAME || 'Kashmirwale',
   tagline: 'Real Kashmir, from the people who make it',
   description:
-    'Kashmirwale: authentic Kashmiri products direct from verified sellers in the valley. Hand-embroidered suits (aari, sozni, tilla, kashida), Pampore saffron, walnuts and dry fruits. Every listing is reviewed. Your money is held by Kashmirwale until delivery, with 7-day returns and cash on delivery.',
+    'Kashmirwale: authentic Kashmiri products direct from verified sellers in the valley. Hand-embroidered suits (aari, sozni, tilla, kashida), Pampore saffron, walnuts and dry fruits. Every listing is reviewed. Cash on delivery and 7-day returns on every order.',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '',
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@example.com',
@@ -15,7 +15,7 @@ export const siteConfig = {
   currency: 'INR',
   locale: 'en-IN',
   shipsFrom: 'Srinagar, Kashmir',
-  announcement: 'Kashmirwale Protect: money held until delivery · 7-day returns · Cash on delivery',
+  announcement: 'Cash on delivery · 7-day returns · Every seller checked by Kashmirwale',
   freeShippingNote: 'Free delivery in India from ₹5,000',
   codNote: 'Cash on delivery in India on orders up to ₹15,000.',
   /** Shown as an estimate only, until a courier API gives real dates per PIN code. */

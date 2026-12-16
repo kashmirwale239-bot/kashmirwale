@@ -383,7 +383,7 @@ function seedDemo() {
     ['confirmed', 'held', 'online', null, null],
     ['shipped', 'pending', 'cod', null, null],
     ['delivered', 'held', 'online', 2, null],
-    ['delivered', 'held', 'cod', 9, null],
+    ['delivered', 'collected', 'cod', 9, null],
     ['return_requested', 'held', 'online', 3, 'The colour is much darker than the photos'],
     ['delivered', 'released', 'online', 14, null],
   ];
@@ -447,16 +447,16 @@ export const demoApi: AdminApi = {
         status,
         tracking: tracking?.trim() || o.tracking,
         delivered_at: status === 'delivered' ? o.delivered_at ?? new Date().toISOString() : o.delivered_at,
-        payment_status: status === 'delivered' && o.payment_method === 'cod' && o.payment_status === 'pending' ? 'held' : o.payment_status,
+        payment_status: status === 'delivered' && o.payment_method === 'cod' && o.payment_status === 'pending' ? 'collected' : o.payment_status,
       };
     });
   },
   async setProtectPayment(id, payment) {
     await wait();
     patchDemoProtect(id, (o) => {
-      if (o.payment_status !== 'held') throw new Error('There is no held payment on this order');
+      if (o.payment_status !== 'held' && o.payment_status !== 'collected') throw new Error('There is no open payment on this order');
       if (payment === 'released' && (o.status !== 'delivered' || !o.delivered_at || Date.now() <= new Date(o.delivered_at).getTime() + 7 * 86_400_000)) {
-        throw new Error('Release the payout after the 7-day return window');
+        throw new Error('Settle with the seller after the 7-day return window');
       }
       return payment === 'released'
         ? { payment_status: 'released' }

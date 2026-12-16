@@ -35,7 +35,8 @@ export const PROTECT = {
 
 export type PaymentMethod = 'cod' | 'online';
 export type ProtectStatus = 'placed' | 'confirmed' | 'shipped' | 'delivered' | 'return_requested' | 'returned' | 'cancelled';
-export type PaymentStatus = 'pending' | 'held' | 'released' | 'refunded';
+/** 'collected': cash on delivery, the seller's courier collected it, so the seller has the money. */
+export type PaymentStatus = 'pending' | 'held' | 'collected' | 'released' | 'refunded';
 
 export interface ProtectLine {
   slug: string;
@@ -94,7 +95,8 @@ export const STATUS_LABEL: Record<ProtectStatus, string> = {
 export const PAYMENT_LABEL: Record<PaymentStatus, string> = {
   pending: 'Not paid yet',
   held: 'Held by Kashmirwale',
-  released: 'Paid to seller',
+  collected: 'Paid to seller (cash)',
+  released: 'Settled with seller',
   refunded: 'Refunded',
 };
 
@@ -130,9 +132,12 @@ export function returnWindow(o: Pick<ProtectOrder, 'status' | 'delivered_at'>, n
   };
 }
 
-/** The seller is paid only when the money is held, the order is delivered and the return window has closed. */
+/**
+ * Settling with the seller is due once the order is delivered and the return window has closed:
+ * online ('held'): Kashmirwale pays the seller; cash on delivery ('collected'): the seller pays Kashmirwale its commission.
+ */
 export function payoutDue(o: Pick<ProtectOrder, 'status' | 'payment_status' | 'delivered_at'>, now = Date.now()): boolean {
-  if (o.payment_status !== 'held' || o.status !== 'delivered' || !o.delivered_at) return false;
+  if ((o.payment_status !== 'held' && o.payment_status !== 'collected') || o.status !== 'delivered' || !o.delivered_at) return false;
   return now > new Date(o.delivered_at).getTime() + PROTECT.returnDays * DAY;
 }
 

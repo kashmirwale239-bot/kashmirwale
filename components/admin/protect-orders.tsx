@@ -27,6 +27,7 @@ const STATUS_CLS: Record<ProtectStatus, string> = {
 const PAY_CLS: Record<PaymentStatus, string> = {
   pending: 'bg-muted text-muted-foreground',
   held: 'bg-accent/10 text-accent',
+  collected: 'bg-amber-50 text-amber-800',
   released: 'bg-emerald-50 text-emerald-700',
   refunded: 'bg-muted text-muted-foreground',
 };
@@ -78,12 +79,17 @@ export function ProtectOrdersView({
     } satisfies Record<Filter, ProtectOrder[]>;
   }, [orders, owner]);
 
+  // Online payments: Kashmirwale holds the money and pays sellers. Cash on delivery: sellers collect it and owe the commission.
   const held = orders.filter((o) => o.payment_status === 'held');
   const due = held.filter((o) => payoutDue(o));
   const heldTotal = held.reduce((s, o) => s + o.total, 0);
   const dueTotal = due.reduce((s, o) => s + sellerPayout(o.total, o.delivery_fee).payout, 0);
-  const paidOut = orders.filter((o) => o.payment_status === 'released').reduce((s, o) => s + sellerPayout(o.total, o.delivery_fee).payout, 0);
+  const paidOut = orders
+    .filter((o) => o.payment_status === 'released' && o.payment_method === 'online')
+    .reduce((s, o) => s + sellerPayout(o.total, o.delivery_fee).payout, 0);
   const pendingPayout = held.filter((o) => o.status !== 'return_requested').reduce((s, o) => s + sellerPayout(o.total, o.delivery_fee).payout, 0);
+  const collected = orders.filter((o) => o.payment_status === 'collected' && o.status === 'delivered');
+  const commissionOwed = collected.reduce((s, o) => s + sellerPayout(o.total, o.delivery_fee).commission, 0);
 
   async function run(o: ProtectOrder, fn: () => Promise<void>, msg: string) {
     setBusy(o.id);
@@ -108,14 +114,18 @@ export function ProtectOrdersView({
             <StatCard label="Held by Kashmirwale" value={inr(heldTotal)} hint={`${held.length} orders`} />
             <StatCard label="Payouts due now" value={inr(dueTotal)} hint={`${due.length} sellers to pay`} tone={due.length ? 'warn' : 'default'} onClick={() => setFilter('act')} />
             <StatCard label="Returns to handle" value={orders.filter((o) => o.status === 'return_requested').length} tone={orders.some((o) => o.status === 'return_requested') ? 'warn' : 'default'} onClick={() => setFilter('returns')} />
-            <StatCard label="To ship" value={orders.filter((o) => (o.status === 'placed' || o.status === 'confirmed') && !awaitingPayment(o)).length} hint="Waiting on sellers" />
+            <StatCard label="Commission owed by sellers" value={inr(commissionOwed)} hint={`${collected.length} cash-on-delivery order${collected.length === 1 ? '' : 's'}`} />
           </>
         ) : (
           <>
             <StatCard label="To confirm or ship" value={orders.filter((o) => (o.status === 'placed' || o.status === 'confirmed') && !awaitingPayment(o)).length} tone="warn" onClick={() => setFilter('act')} />
             <StatCard label="In transit" value={groups.transit.length} onClick={() => setFilter('transit')} />
             <StatCard label="Your payouts on the way" value={inr(pendingPayout)} hint="Paid after the return window" />
-            <StatCard label="Paid to you" value={inr(paidOut)} tone="good" />
+            {commissionOwed > 0 ? (
+              <StatCard label="Commission you owe" value={inr(commissionOwed)} hint="On cash-on-delivery orders" tone="warn" />
+            ) : (
+              <StatCard label="Paid to you" value={inr(paidOut)} tone="good" />
+            )}
           </>
         )}
       </div>
@@ -137,7 +147,7 @@ export function ProtectOrdersView({
         <Empty
           icon={ShieldCheck}
           title={filter === 'act' ? 'Nothing needs you right now' : 'No orders here'}
-          text="Orders placed through checkout appear here. The buyer's money is held by Kashmirwale until the return window closes."
+          text="Orders placed through checkout appear here. Online payments are held by Kashmirwale until the return window closes; cash on delivery is collected by the seller."
         />
       ) : (
         <div className="space-y-2.5">
@@ -169,7 +179,7 @@ function sellerMessage(o: ProtectOrder) {
   const pay =
     o.payment_method === 'online'
       ? `PREPAID to Kashmirwale (${inr(o.total)}). Do not collect any money from the buyer.`
-      : `Cash on delivery: courier collects ${inr(o.total)}.`;
+      : `Cash on delivery: collect ${inr(o.total)} from the buyer. Kashmirwale commission on this order: ${inr(sellerPayout(o.total, o.delivery_fee).commission)}.`;
   return [
     `New ${siteConfig.name} order ${o.ref}`,
     '',
@@ -289,7 +299,23 @@ function OrderCard({
         </div>
       )}
 
-      {/* Money */}
+      {/* Money: cash on delivery, the seller has the cash and owes the commission */}
+      {o.status === 'delivered' && o.payment_status === 'collected' && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed px-3 py-2 text-[13px]">
+          <span>
+            {owner ? `${o.seller_name} collected ${inr(o.total)} in cash. Commission to collect: ` : `You collected ${inr(o.total)} in cash. Commission to pay Kashmirwale: `}
+            <span className="font-semibold">{inr(commission)}</span>
+            {!payoutDue(o) && releaseOn && <span className="text-muted-foreground"> · after {releaseOn.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
+          </span>
+          {owner && payoutDue(o) && (
+            <Btn size="sm" variant="good" disabled={busy} onClick={() => confirmMoney(`Mark the ${inr(commission)} commission for ${o.ref} as received from ${o.seller_name}?`, () => onPayment('released'))}>
+              Commission received
+            </Btn>
+          )}
+        </div>
+      )}
+
+      {/* Money: online, Kashmirwale holds it */}
       {o.status === 'delivered' && o.payment_status === 'held' && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed px-3 py-2 text-[13px]">
           <span>
@@ -304,10 +330,25 @@ function OrderCard({
           )}
         </div>
       )}
-      {owner && o.payment_status === 'held' && (o.status === 'return_requested' || o.status === 'cancelled') && (
+      {owner && o.payment_status === 'collected' && o.status === 'return_requested' && (
+        <p className="mt-2 text-xs text-muted-foreground">Cash on delivery: the seller has the money and must refund the buyer once the parcel is back. Mark it refunded when the buyer confirms.</p>
+      )}
+      {owner && (o.payment_status === 'held' || o.payment_status === 'collected') && (o.status === 'return_requested' || o.status === 'cancelled') && (
         <div className="mt-3 flex gap-2">
-          <Btn size="sm" variant="danger" disabled={busy} onClick={() => confirmMoney(`Refund ${inr(o.total)} to ${o.buyer.name} for ${o.ref}? Do this after the refund has been sent.`, () => onPayment('refunded'))}>
-            Refund {inr(o.total)}
+          <Btn
+            size="sm"
+            variant="danger"
+            disabled={busy}
+            onClick={() =>
+              confirmMoney(
+                o.payment_status === 'collected'
+                  ? `Mark ${o.ref} as refunded? Do this once ${o.buyer.name} confirms the seller returned ${inr(o.total)}.`
+                  : `Refund ${inr(o.total)} to ${o.buyer.name} for ${o.ref}? Do this after the refund has been sent.`,
+                () => onPayment('refunded')
+              )
+            }
+          >
+            {o.payment_status === 'collected' ? 'Seller refunded buyer' : `Refund ${inr(o.total)}`}
           </Btn>
           {o.status === 'return_requested' && (
             <Btn size="sm" variant="ghost" disabled={busy} onClick={() => onStatus('delivered')}>Reject return</Btn>

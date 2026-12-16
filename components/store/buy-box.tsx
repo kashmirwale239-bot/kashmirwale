@@ -214,7 +214,7 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
         </button>
       </div>
       <p className="mt-3 hidden text-xs text-muted-foreground lg:block">
-        Pay online or choose cash on delivery. Your money is held by Kashmirwale until your return window closes, never paid to the seller up front.
+        Pay on delivery after you check the parcel, or pay online and Kashmirwale holds your money until your return window closes.
       </p>
 
       {/* Mobile sticky bar */}

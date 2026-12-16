@@ -10,18 +10,18 @@ import { siteConfig } from '@/lib/site-config';
 import { formatPrice } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
-  title: `${PROTECT.name}: Money Held Until Delivery, ${PROTECT.returnDays}-Day Returns`,
-  description: `Every order on ${siteConfig.name} is protected: your payment is held by Kashmirwale until your return window closes, ${PROTECT.returnDays}-day returns for every seller, a full refund if hand embroidery is machine work, and cash on delivery.`,
+  title: `${PROTECT.name}: Pay on Delivery, ${PROTECT.returnDays}-Day Returns`,
+  description: `Every order on ${siteConfig.name} is protected: pay on delivery after checking the parcel, or pay online and Kashmirwale holds the money until your return window closes, ${PROTECT.returnDays}-day returns for every seller, a full refund if hand embroidery is machine work, and cash on delivery.`,
   alternates: { canonical: '/protect' },
 };
 
 const ICONS = [Wallet, RotateCcw, Hand, Banknote];
 
 const STEPS = [
-  { icon: CreditCard, title: 'You pay Kashmirwale', text: 'Pay online with UPI, card or net banking, or choose cash on delivery. The seller never asks you for money.' },
+  { icon: CreditCard, title: 'You choose how to pay', text: 'Pay on delivery after you see the parcel, or pay Kashmirwale online with UPI, card or net banking. Nobody asks you to pay a seller in advance.' },
   { icon: Truck, title: 'The seller ships', text: 'The seller packs your order and adds a courier tracking number, which you see on your order page.' },
   { icon: PackageCheck, title: 'You check it', text: `You have ${PROTECT.returnDays} days after delivery to return it, and ${PROTECT.authenticityDays} days to claim it is not hand work as listed.` },
-  { icon: ShieldCheck, title: 'Then the seller is paid', text: 'Only when your return window has closed do we pay the seller. If you return it, you get your money back.' },
+  { icon: ShieldCheck, title: 'Returns are handled by us', text: 'If you return it, you get your money back. Paid online? We hold it and refund you ourselves. Paid on delivery? The seller refunds you and we follow it up.' },
 ];
 
 const RULES: { heading: string; body: string[] }[] = [
@@ -50,30 +50,31 @@ const RULES: { heading: string; body: string[] }[] = [
   {
     heading: 'Refunds',
     body: [
-      `Refunds go back to the way you paid, within ${PROTECT.refundBusinessDays} business days of the return reaching the seller. Cash-on-delivery orders are refunded by UPI or bank transfer.`,
-      'Because your money is held by Kashmirwale until the return window closes, your refund never depends on the seller agreeing.',
+      `Refunds are made within ${PROTECT.refundBusinessDays} business days of the return reaching the seller.`,
+      'Paid online: Kashmirwale holds your money until the return window closes and refunds you directly, so your refund never depends on the seller agreeing.',
+      'Paid on delivery: the seller has the cash, so the seller refunds you by UPI or bank transfer. You raise the return with Kashmirwale, not the seller, and we follow it up until you are refunded.',
     ],
   },
   {
     heading: 'Cash on delivery and delivery charges',
     body: [
-      `Cash on delivery is available in India for orders up to ${formatPrice(PROTECT.codLimit)} per seller. You can pay the courier in cash or by UPI after you see the parcel.`,
+      `Cash on delivery is available in India for orders up to ${formatPrice(PROTECT.codLimit)} per seller. You pay the seller's courier in cash or by UPI after you see the parcel.`,
       `Delivery is free in India on orders from ${formatPrice(PROTECT.freeDeliveryFrom)} per seller, otherwise ${formatPrice(PROTECT.deliveryFee)}. Most orders reach you in ${siteConfig.delivery.india}.`,
     ],
   },
   {
     heading: 'Buying from outside India',
     body: [
-      'Message us before you order for a fixed shipping price and delivery date to your country. Protect covers international orders the same way: your money is held until your return window closes.',
+      'Message us before you order for a fixed shipping price and delivery date to your country. International orders are paid online, and your money is held until your return window closes.',
     ],
   },
 ];
 
 const FAQ = [
-  { q: 'Why should I trust a new website?', a: 'Because you are not trusting the seller with your money. You pay Kashmirwale, or pay cash on delivery, and the seller is paid only after you have had the piece for 7 days and kept it.' },
-  { q: 'Can I still order on WhatsApp?', a: 'Yes, and you can chat with sellers on WhatsApp about anything. But only orders placed through checkout on this website are covered by Protect. Never pay a seller directly.' },
+  { q: 'Why should I trust a new website?', a: 'Because you never pay a stranger in advance. Pay on delivery after you have seen the parcel, or pay online and Kashmirwale holds the money until you have had the piece for 7 days. Every seller and listing is checked by us first.' },
+  { q: 'Can I still order on WhatsApp?', a: 'Yes, and you can chat with sellers on WhatsApp about anything. But only orders placed through checkout on this website are covered by Protect. Never pay a seller in advance outside checkout.' },
   { q: 'Can I see the actual piece before I pay?', a: 'Yes. Tap “Ask for a video” on any product and the seller will send a video of the actual piece on WhatsApp, including the back of the embroidery.' },
-  { q: 'What if the seller does not ship?', a: 'If your order is not shipped within 5 days of placing it, message us and we cancel it and refund your full payment. The seller has not been paid, so there is nothing to chase.' },
+  { q: 'What if the seller does not ship?', a: 'If your order is not shipped within 5 days of placing it, message us and we cancel it. If you paid online, we refund you in full: the seller has not been paid, so there is nothing to chase. If you chose cash on delivery, you have paid nothing.' },
 ];
 
 export default function ProtectPage() {

@@ -1122,7 +1122,7 @@ CREATE TABLE IF NOT EXISTS protect_orders (
   delivery_fee numeric(12,2) NOT NULL DEFAULT 0,
   total numeric(12,2) NOT NULL,
   payment_method text NOT NULL CHECK (payment_method IN ('cod', 'online')),
-  payment_status text NOT NULL DEFAULT 'pending' CHECK (payment_status IN ('pending', 'held', 'released', 'refunded')),
+  payment_status text NOT NULL DEFAULT 'pending' CHECK (payment_status IN ('pending', 'held', 'collected', 'released', 'refunded')),
   payment_id text,
   status text NOT NULL DEFAULT 'placed'
     CHECK (status IN ('placed', 'confirmed', 'shipped', 'delivered', 'return_requested', 'returned', 'cancelled')),
@@ -1323,15 +1323,20 @@ BEGIN
     status = p_status,
     tracking = coalesce(nullif(trim(p_tracking), ''), tracking),
     delivered_at = CASE WHEN p_status = 'delivered' THEN coalesce(delivered_at, now()) ELSE delivered_at END,
-    -- Cash collected on delivery is now held by Kashmirwale, like an online payment.
-    payment_status = CASE WHEN p_status = 'delivered' AND payment_method = 'cod' AND payment_status = 'pending' THEN 'held' ELSE payment_status END
+    -- Cash on delivery is collected by the seller's courier: the seller has the money, and owes Kashmirwale its commission.
+    payment_status = CASE WHEN p_status = 'delivered' AND payment_method = 'cod' AND payment_status = 'pending' THEN 'collected' ELSE payment_status END
   WHERE id = p_id;
 END;
 $$;
 REVOKE EXECUTE ON FUNCTION public.protect_set_status(uuid, text, text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.protect_set_status(uuid, text, text) TO authenticated;
 
-/* Owner only: 'released' pays the seller (after the return window), 'refunded' pays the buyer back. */
+/*
+  Owner only.
+  Online ('held'): 'released' pays the seller after the return window; 'refunded' pays the buyer back.
+  Cash on delivery ('collected', the seller has the cash): 'released' records that the seller paid
+  Kashmirwale its commission after the return window; 'refunded' records that the buyer got their money back.
+*/
 CREATE OR REPLACE FUNCTION public.protect_set_payment(p_id uuid, p_payment text)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
@@ -1340,10 +1345,10 @@ BEGIN
   IF NOT public.is_admin() THEN RAISE EXCEPTION 'Only the owner can move money'; END IF;
   SELECT * INTO o FROM protect_orders WHERE id = p_id FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'Order not found'; END IF;
-  IF o.payment_status <> 'held' THEN RAISE EXCEPTION 'There is no held payment on this order'; END IF;
+  IF o.payment_status NOT IN ('held', 'collected') THEN RAISE EXCEPTION 'There is no open payment on this order'; END IF;
   IF p_payment = 'released' THEN
     IF o.status <> 'delivered' OR o.delivered_at IS NULL OR now() <= o.delivered_at + interval '7 days' THEN
-      RAISE EXCEPTION 'Release the payout after the 7-day return window';
+      RAISE EXCEPTION 'Settle with the seller after the 7-day return window';
     END IF;
     UPDATE protect_orders SET payment_status = 'released', released_at = now() WHERE id = p_id;
   ELSIF p_payment = 'refunded' THEN
