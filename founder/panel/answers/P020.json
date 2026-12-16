@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "If I'm spending seven or eight thousand on a gift for my mother or sister, I can't risk it turning up looking different from the photos or arriving late, and haggling over returns with an unknown seller on WhatsApp isn't something I want to do for a gift. I'd rather pay a bit more at a shop or a site I already know.",
+  "objection": "The suit may not look like the photo when it arrives, and if it doesn't, the return depends on whatever the seller agrees to in a chat. There's no fixed policy I can rely on and no promise it reaches her before the occasion.",
+  "would_change_my_mind": "A clear written return or replacement guarantee from Kashmirwale itself, not the seller, plus a promised delivery date and gift-ready packaging.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4500,
+  "price_expensive": 7500,
+  "price_too_expensive": 10000
+}

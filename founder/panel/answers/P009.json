@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The wedding means I do need something, but sending ₹7,000 by UPI to a seller I only know from a WhatsApp chat, with shipping abroad only 'on request' and returns 'agreed with the seller', is too much risk from overseas. I'd rather pay a bit more at a shop I can hold to account, or wait for a sale on a big site.",
+  "objection": "If it arrives late for the wedding, or isn't really hand-embroidered, I have no real way to get my money back from abroad. There's no fixed shipping price, no discount and no return policy I can read before I pay.",
+  "would_change_my_mind": "A written refund guarantee backed by Kashmirwale itself (not each seller), plus a fixed international shipping price shown upfront and card or PayPal checkout, ideally with a first-order discount.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4500,
+  "price_expensive": 8000,
+  "price_too_expensive": 12000
+}

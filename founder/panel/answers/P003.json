@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I live abroad, so cash on delivery is out and I would have to send UPI in advance to a seller I have never heard of, chatting on WhatsApp, with shipping abroad only 'on request'. For ₹7,000 or ₹8,000 I would rather ask my cousin to pick something up on Myntra or wait for my next trip home.",
+  "objection": "Once I pay a stranger on WhatsApp from overseas, I have no way to get my money back if the suit is machine-made or never arrives. 'Returns agreed with the seller' means no real return policy.",
+  "would_change_my_mind": "Paying through Kashmirwale itself, not the seller, with the money held until I receive the suit and a written return or refund promise that covers international orders.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4500,
+  "price_expensive": 10000,
+  "price_too_expensive": 16000
+}

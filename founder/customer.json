@@ -1,0 +1,41 @@
+{
+  "business": "Kashmirwale: an online marketplace for genuine Kashmiri products, launching with hand-embroidered Kashmiri women's suits",
+  "target": "Indian women, 25 to 55, in metro and tier-2 cities (plus some Indian diaspora), who buy ethnic wear online and want a genuine hand-embroidered Kashmiri suit for festivals, weddings or gifting",
+  "where": "Online, India-wide (Delhi NCR, Mumbai, Bengaluru, Pune, Hyderabad, Punjab, Lucknow, Jammu, Kashmir) and some diaspora in the UK, UAE and US; found through Google search and WhatsApp shares",
+  "age": [25, 55],
+  "segments": [
+    {"name": "Salaried urban woman buying for herself", "share": 0.35, "income": [600000, 1800000]},
+    {"name": "Affluent household, festive and wedding buyer", "share": 0.25, "income": [1800000, 6000000]},
+    {"name": "Tier-2 city or homemaker, careful spender", "share": 0.25, "income": [300000, 900000]},
+    {"name": "Indian diaspora buying from abroad (income converted to rupees)", "share": 0.15, "income": [3500000, 12000000]}
+  ],
+  "behaviours": [
+    {"name": "Authenticity seeker", "share": 0.18, "how": "Wants proof it is hand-made in Kashmir; has been sold machine work as hand work before."},
+    {"name": "Marketplace loyalist", "share": 0.18, "how": "Buys ethnic wear on Myntra, Amazon or Flipkart because of easy returns and cash on delivery."},
+    {"name": "Instagram boutique buyer", "share": 0.15, "how": "Buys from Instagram sellers over DM and WhatsApp, pays by UPI, trusts the person more than the website."},
+    {"name": "Deal hunter", "share": 0.14, "how": "Compares prices across sites, waits for sales, expects a discount or free shipping."},
+    {"name": "Wedding or festival planner", "share": 0.13, "how": "Buys a few expensive outfits a year for a specific occasion and date, often for family too."},
+    {"name": "Gift buyer", "share": 0.12, "how": "Buys for a mother, sister or mother-in-law; wants it to look premium and arrive on time."},
+    {"name": "Reads every review", "share": 0.10, "how": "Will not buy from a site without many ratings, photos from real buyers and a clear return policy."}
+  ],
+  "objections": [
+    "How do I know it is really hand-embroidered and not machine work?",
+    "The suit may not look like the photo when it arrives",
+    "No easy returns or refunds if I do not like it",
+    "I do not want to pay in advance to a seller I do not know on WhatsApp",
+    "₹6,000 to ₹12,000 is a lot for a suit I have only seen online",
+    "Flipkart and Meesho have Kashmiri-looking suits for under ₹1,500",
+    "A new website with no reviews: is it even real?",
+    "Delivery may be slow or the parcel may get lost"
+  ],
+  "habits": [
+    "you shop on your phone in the evening after work",
+    "you have bought a suit on Instagram that turned out different from the photo",
+    "a family wedding is coming up in the next three months",
+    "you visited Srinagar once and still talk about the embroidery you saw",
+    "you buy most clothes on Myntra because returns are easy",
+    "you ask your WhatsApp family group before buying anything expensive",
+    "you live abroad and miss buying proper Indian suits",
+    "you pay by UPI for almost everything"
+  ]
+}

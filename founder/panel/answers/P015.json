@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm abroad, so there's no cash on delivery for me, and I'd be paying ₹7,000-8,000 upfront by UPI to a stranger on WhatsApp, plus some international shipping cost nobody has told me yet. Myntra spoils me with easy returns, and 'returns agreed on WhatsApp' is not a return policy.",
+  "objection": "Paying in advance to a seller I don't know, from overseas, with no fixed return policy and no idea what shipping abroad will cost.",
+  "would_change_my_mind": "Checkout on the website with card or PayPal, where Kashmirwale holds the money until I receive the suit, a written return policy, and shipping to my country shown upfront, ideally with a launch discount.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4500,
+  "price_expensive": 8000,
+  "price_too_expensive": 12000
+}

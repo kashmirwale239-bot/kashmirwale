@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've already paid for 'hand work' that turned out to be machine embroidery, so a label saying hand-made and a few close-ups don't settle it for me. Sending ₹7,000 by UPI to a seller I've never heard of on WhatsApp, with returns only 'agreed in chat', is exactly how I got burned last time.",
+  "objection": "Once I've paid by UPI I have no protection: if the embroidery is machine work or the parcel goes missing somewhere between Kashmir and me, it's my word against the seller's on WhatsApp.",
+  "would_change_my_mind": "A written return policy from Kashmirwale itself (not the seller) that refunds me if an expert finds the embroidery isn't hand-made, plus a tracked shipment or COD to my PIN code so I'm not paying fully upfront.",
+  "price_too_cheap": 3000,
+  "price_cheap": 5000,
+  "price_expensive": 8500,
+  "price_too_expensive": 12000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "I buy festive and wedding wear on Myntra because returns are one tap and COD just works. Chatting with an unknown seller on WhatsApp and paying ₹7,000 by UPI upfront, with returns 'agreed on WhatsApp', is too much hassle and risk for a suit I've only seen in photos.",
+  "objection": "Returns depend on whatever the seller agrees to in a chat, and COD is only for some PIN codes. If the colour or embroidery isn't what the photos showed, I'm stuck arguing with a stranger over ₹6,000 to ₹9,000.",
+  "would_change_my_mind": "A written, platform-backed return policy (say 7-day easy returns handled by Kashmirwale, not the seller) plus COD everywhere, or the same suits listed on Myntra or Amazon.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4000,
+  "price_expensive": 7500,
+  "price_too_expensive": 12000
+}

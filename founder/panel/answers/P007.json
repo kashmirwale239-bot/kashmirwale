@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not sending ₹7,000 over UPI to a stranger on WhatsApp for a site I've never heard of with no reviews. On Myntra or Flipkart I get COD and a proper return button. Here returns are whatever the seller agrees to in a chat.",
+  "objection": "If the suit turns out to be machine work or the colour is off, who do I complain to? 'Returns agreed with the seller on WhatsApp' sounds like no returns at all. And my family group would tell me straight off that it's a scam.",
+  "would_change_my_mind": "Guaranteed cash on delivery to my PIN code plus a written return policy backed by Kashmirwale itself, not the seller, along with real customer reviews or a cousin who has bought from them.",
+  "price_too_cheap": 2000,
+  "price_cheap": 3500,
+  "price_expensive": 6500,
+  "price_too_expensive": 10000
+}

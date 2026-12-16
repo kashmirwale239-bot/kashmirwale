@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I like the idea of a genuine Kashmiri suit for my mother-in-law, but I'm not sending ₹8,000 by UPI to someone I've never heard of on WhatsApp, with returns that are just 'agreed in chat'. For a gift that has to look premium and arrive before the function, I'd rather pay a bit more on a site or store I already trust.",
+  "objection": "Paying in advance to an unknown seller on WhatsApp with no proper return policy or buyer protection; if it arrives late or doesn't match the photos, I have nowhere to go.",
+  "would_change_my_mind": "Proper on-site checkout with Kashmirwale itself holding the payment until delivery (or COD at my PIN code), plus a written return and on-time delivery guarantee.",
+  "price_too_cheap": 2500,
+  "price_cheap": 5000,
+  "price_expensive": 10000,
+  "price_too_expensive": 15000
+}

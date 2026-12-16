@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I buy ethnic wear on Myntra and Flipkart because I can send it back with one tap if it disappoints. Paying ₹7,000 by UPI to a seller I've never heard of, with returns just 'agreed on WhatsApp', is not something I'll do, and my family group would tell me the same.",
+  "objection": "If the suit arrives and the embroidery or colour isn't what the photos showed, I have no real way to get my money back. It's only a chat with a stranger.",
+  "would_change_my_mind": "A written return and refund policy from Kashmirwale itself, not left to each seller, plus cash on delivery to my PIN code.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 7000,
+  "price_too_expensive": 10000
+}
