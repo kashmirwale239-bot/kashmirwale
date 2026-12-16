@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { ChevronRight, Grid2X2, Heart, Home, Menu, MessageCircle, Search, ShoppingCart, Store } from 'lucide-react';
+import { ChevronRight, Grid2X2, Heart, Home, Menu, MessageCircle, Package, Search, ShieldCheck, ShoppingCart, Store } from 'lucide-react';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { displayCurrencies, navLinks, siteConfig } from '@/lib/site-config';
@@ -135,6 +135,12 @@ export function MenuSheet({ categories }: { categories: NavCategory[] }) {
           <Link href="/wishlist" onClick={close} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-muted">
             <Heart className="h-4 w-4" aria-hidden /> My wishlist
           </Link>
+          <Link href="/orders" onClick={close} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-muted">
+            <Package className="h-4 w-4" aria-hidden /> My orders
+          </Link>
+          <Link href="/protect" onClick={close} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-muted">
+            <ShieldCheck className="h-4 w-4 text-accent" aria-hidden /> Kashmirwale Protect
+          </Link>
           <Link href="/admin" onClick={close} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-muted">
             <Store className="h-4 w-4" aria-hidden /> Sell on {siteConfig.name}
           </Link>
@@ -152,7 +158,7 @@ export function MenuSheet({ categories }: { categories: NavCategory[] }) {
 export function BottomNav() {
   const pathname = usePathname();
   const { count } = useCart();
-  if (pathname.startsWith('/p/') || pathname.startsWith('/admin')) return null;
+  if (pathname.startsWith('/p/') || pathname.startsWith('/admin') || pathname.startsWith('/checkout')) return null;
   const item = 'flex flex-1 flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium';
   const active = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   return (

@@ -96,7 +96,7 @@ export default async function HomePage() {
             </h1>
             <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.75)] sm:text-base">
               Hand-embroidered suits, Pampore saffron and Kashmiri dry fruits from verified sellers in the
-              valley. Every listing is reviewed. Order in one tap on WhatsApp.
+              valley. Every listing is reviewed, and your money is held by Kashmirwale until delivery.
             </p>
             <div className="mt-5 flex gap-2.5">
               <Link href="/shop" className="press inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-white px-5 text-sm font-semibold text-foreground">
@@ -225,9 +225,10 @@ export default async function HomePage() {
               cotton for everyday wear and silk, georgette and chanderi for festivals and weddings.
             </p>
             <p>
-              Ordering is personal: tap “Order on WhatsApp” and you talk directly to the seller to
-              confirm size, colour and delivery. We ship across India from {siteConfig.shipsFrom}, and
-              sellers can ship internationally on request.
+              Every order is covered by Kashmirwale Protect: you pay Kashmirwale (or pay cash on
+              delivery), and the seller is paid only after your 7-day return window closes. You can
+              still chat with any seller on WhatsApp and ask for a video of the actual piece. We ship
+              across India from {siteConfig.shipsFrom}, and internationally on request.
             </p>
           </div>
         </Container>

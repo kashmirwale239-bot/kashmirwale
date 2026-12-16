@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How do I place an order?',
-    a: 'Browse the shop and tap "Order on WhatsApp" on any suit you love. A chat opens with the product code, name, price and quantity already filled in — just press send. We confirm availability and size with you personally before anything is packed.',
+    a: 'Tap “Buy now” on any product, or add items to your cart and tap “Checkout”. Enter your address and pay online or choose cash on delivery. Want to see the actual piece first? Tap “Ask for a video” and the seller sends one on WhatsApp.',
   },
   {
     q: 'How is payment handled?',
-    a: 'Payment is arranged personally on WhatsApp once your order is confirmed. Depending on your location we may offer UPI, bank transfer, or cash on delivery for select pin codes. We never ask for card details over chat.',
+    a: 'You pay Kashmirwale at checkout (UPI, card or net banking), or pay cash on delivery in India on orders up to ₹15,000. Kashmirwale holds your money until your 7-day return window closes, then pays the seller. Never pay a seller directly, and we never ask for card details over chat.',
   },
   {
     q: 'How long does shipping take?',
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: 'Can I exchange or return a suit?',
-    a: 'Yes. If a suit does not fit or is not as described, message us within 7 days of delivery and we will arrange an exchange or return. Suits must be unworn with tags intact. Read the full shipping and return policy for details.',
+    a: 'Yes. Open your order page and tap “Return or report a problem” within 7 days of delivery. Suits must be unworn and unwashed, with tags. If a piece sold as hand-embroidered is machine work, you get a full refund within 30 days. See Kashmirwale Protect for details.',
   },
   {
     q: 'How do I choose the right size?',

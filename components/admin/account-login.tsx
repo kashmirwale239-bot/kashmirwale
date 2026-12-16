@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAccount } from './account-context';
+import { demoAllowed } from '@/lib/demo-mode';
 
 type Mode = 'login' | 'signup' | 'forgot' | 'reset';
 
@@ -320,9 +321,9 @@ export function AccountLogin() {
             ← Back to the storefront
           </Link>
         </p>
-        {process.env.NODE_ENV !== 'production' && (
+        {demoAllowed && (
           <p className="mt-3 text-center text-xs text-muted-foreground">
-            Dev preview with sample data:{' '}
+            Try it with sample data, no password:{' '}
             <Link href="/admin?demo=owner" className="font-semibold underline">Owner</Link>
             {' · '}
             <Link href="/admin?demo=seller" className="font-semibold underline">Seller</Link>

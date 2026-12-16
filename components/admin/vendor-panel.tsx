@@ -11,6 +11,8 @@ import { showSnackbar } from '@/components/store/snackbar';
 import { AdminShell, type NavItem } from './shell';
 import { Btn, Card, Chip, DailyBars, Empty, ErrorBanner, ListSkeleton, PageHeader, Segmented, StatCard, Thumb, inr, timeAgo } from './kit';
 import { OrdersView } from './orders-view';
+import { ProtectOrdersView } from './protect-orders';
+import type { ProtectOrder } from '@/lib/protect';
 import { ProductEditor } from './product-editor';
 
 type Tab = 'home' | 'listings' | 'add' | 'orders' | 'store';
@@ -25,6 +27,7 @@ function Approved({ api, me, onSignOut, banner }: { api: AdminApi; me: Account; 
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [protect, setProtect] = useState<ProtectOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ product: Product | null } | null>(null);
@@ -33,7 +36,8 @@ function Approved({ api, me, onSignOut, banner }: { api: AdminApi; me: Account; 
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [p, c, o] = await Promise.all([api.listProducts(me.id), api.listCategories(), api.listOrders(me.id)]);
+      const [p, c, o, k] = await Promise.all([api.listProducts(me.id), api.listCategories(), api.listOrders(me.id), api.listProtectOrders(me.id)]);
+      setProtect(k);
       setProducts(p);
       setCategories(c);
       setOrders(o);
@@ -48,7 +52,7 @@ function Approved({ api, me, onSignOut, banner }: { api: AdminApi; me: Account; 
 
   const done = (m: string) => { showSnackbar(m); void load(); };
   const changes = products.filter((p) => listingStatus(p) === 'changes');
-  const newOrders = orders.filter((o) => o.status === 'new');
+  const newOrders = protect.filter((o) => (o.status === 'placed' || o.status === 'confirmed') && !(o.payment_method === 'online' && o.payment_status === 'pending'));
   const storeUrl = `${siteConfig.url}/store/${account.store_slug ?? ''}`;
 
   const nav: NavItem<Tab>[] = [
@@ -82,8 +86,18 @@ function Approved({ api, me, onSignOut, banner }: { api: AdminApi; me: Account; 
 
       {tab === 'orders' && (
         <div className="space-y-4">
-          <PageHeader title="Orders" subtitle="Orders from your WhatsApp. Update the status as you go." />
-          {loading ? <ListSkeleton /> : <OrdersView api={api} orders={orders} showVendor={false} onChanged={done} />}
+          <PageHeader title="Orders" subtitle="Confirm, ship with tracking, and mark delivered. Kashmirwale holds the buyer's payment and pays you after the return window." />
+          {loading ? <ListSkeleton /> : (
+            <>
+              <ProtectOrdersView api={api} orders={protect} role="seller" onChanged={done} />
+          <details className="rounded-2xl border bg-card p-3.5">
+            <summary className="cursor-pointer text-sm font-semibold">WhatsApp enquiries ({orders.length})<span className="ml-2 text-xs font-normal text-muted-foreground">Buyers who tapped “Order on WhatsApp”</span></summary>
+            <div className="mt-3">
+                  <OrdersView api={api} orders={orders} showVendor={false} onChanged={done} />
+                </div>
+              </details>
+            </>
+          )}
         </div>
       )}
 

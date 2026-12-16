@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...stores.map((s) => ({ url: `${base}/store/${s.slug}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
     ...guides.map((g) => ({ url: `${base}/guides/${g.slug}`, lastModified: new Date(g.updated), changeFrequency: 'monthly' as const, priority: 0.6 })),
-    ...['/our-story', '/contact', '/shipping-return-policy', '/terms', '/privacy-policy'].map((path) => ({
+    ...['/protect', '/our-story', '/contact', '/shipping-return-policy', '/terms', '/privacy-policy'].map((path) => ({
       url: `${base}${path}`,
       changeFrequency: 'yearly' as const,
       priority: 0.3,

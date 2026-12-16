@@ -10,6 +10,8 @@ import { demoFoodCategories, demoFoodProducts } from './demo-food';
 import { getProductImageUrl, getSupabaseClient } from './client';
 import { createCategory, createProduct, deleteCategory, deleteProduct, revalidateStorefront, updateCategory, updateProduct } from './products';
 import type { Category, CategoryInput, Product, ProductInput } from './types';
+import type { PaymentStatus, ProtectOrder, ProtectStatus } from './protect';
+import { readSavedOrders, updateSavedOrder } from './local-store';
 
 export type VendorStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
 export type OrderStatus = 'new' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
@@ -70,6 +72,11 @@ export interface AdminApi {
   setVendorStatus(id: string, status: VendorStatus): Promise<void>;
   setVendorVerified(id: string, verified: boolean): Promise<void>;
   setOrderStatus(id: string, status: OrderStatus): Promise<void>;
+  /** Kashmirwale Protect checkout orders (buyer details included: owner and the order's seller only). */
+  listProtectOrders(vendorId?: string): Promise<ProtectOrder[]>;
+  setProtectStatus(id: string, status: ProtectStatus, tracking?: string): Promise<void>;
+  /** Owner only: pay the seller ('released') or the buyer back ('refunded'). */
+  setProtectPayment(id: string, payment: Extract<PaymentStatus, 'released' | 'refunded'>): Promise<void>;
   saveCategory(input: CategoryInput, id?: string): Promise<void>;
   removeCategory(id: string): Promise<void>;
   saveStore(vendorId: string, s: StoreSettings): Promise<void>;
@@ -91,8 +98,40 @@ function friendly(err: unknown): Error {
   return new Error(msg);
 }
 
+type ProtectRow = Omit<ProtectOrder, 'buyer'> & {
+  buyer_name: string; buyer_phone: string; buyer_email: string; address: string; city: string; state: string; pincode: string;
+};
+function fromRow(r: ProtectRow): ProtectOrder {
+  const { buyer_name, buyer_phone, buyer_email, address, city, state, pincode, ...o } = r;
+  return {
+    ...o,
+    items_total: Number(o.items_total),
+    delivery_fee: Number(o.delivery_fee),
+    total: Number(o.total),
+    buyer: { name: buyer_name, phone: buyer_phone, email: buyer_email, address, city, state, pincode },
+  };
+}
+
 export const liveApi: AdminApi = {
   mode: 'live',
+  async listProtectOrders(vendorId) {
+    let q = getSupabaseClient().from('protect_orders').select('*').order('created_at', { ascending: false }).limit(500);
+    if (vendorId) q = q.eq('vendor_id', vendorId);
+    const { data, error } = await q;
+    if (error) {
+      if (/protect_orders/.test(error.message)) return []; // migration not applied yet
+      throw friendly(error);
+    }
+    return ((data ?? []) as ProtectRow[]).map(fromRow);
+  },
+  async setProtectStatus(id, status, tracking) {
+    const { error } = await getSupabaseClient().rpc('protect_set_status', { p_id: id, p_status: status, p_tracking: tracking ?? null });
+    if (error) throw friendly(error);
+  },
+  async setProtectPayment(id, payment) {
+    const { error } = await getSupabaseClient().rpc('protect_set_payment', { p_id: id, p_payment: payment });
+    if (error) throw friendly(error);
+  },
   async listProducts(vendorId) {
     let q = getSupabaseClient().from('products').select('*').order('created_at', { ascending: false });
     if (vendorId) q = q.eq('vendor_id', vendorId);
@@ -332,15 +371,98 @@ function seedDemo() {
     ...demo.categories.map((c, i) => ({ ...c, id: `demo-c-${i}`, created_at: new Date().toISOString(), parent_slug: c.slug === 'new-arrivals' ? null : 'kashmiri-suits', department: 'clothing' })),
     ...demoFoodCategories.map((c) => ({ ...c })),
   ];
-  return { accounts, products, orders, categories };
+  // Protect orders: one of each situation, so every button in the panels can be tried.
+  const buyers = [
+    { name: 'Ayesha Khan', phone: '9810000001', email: '', address: 'Flat 4B, Green Park', city: 'New Delhi', state: 'Delhi', pincode: '110016' },
+    { name: 'Meera Joshi', phone: '9820000002', email: '', address: '12 Carter Road, Bandra West', city: 'Mumbai', state: 'Maharashtra', pincode: '400050' },
+    { name: 'Farah Siddiqui', phone: '9830000003', email: '', address: '22 Hazratganj', city: 'Lucknow', state: 'Uttar Pradesh', pincode: '226001' },
+  ];
+  const situations: [ProtectStatus, PaymentStatus, 'cod' | 'online', number | null, string | null][] = [
+    ['placed', 'held', 'online', null, null],
+    ['placed', 'pending', 'cod', null, null],
+    ['confirmed', 'held', 'online', null, null],
+    ['shipped', 'pending', 'cod', null, null],
+    ['delivered', 'held', 'online', 2, null],
+    ['delivered', 'held', 'cod', 9, null],
+    ['return_requested', 'held', 'online', 3, 'The colour is much darker than the photos'],
+    ['delivered', 'released', 'online', 14, null],
+  ];
+  const protect: ProtectOrder[] = situations.map(([status, payment_status, method, deliveredDaysAgo, reason], i) => {
+    const p = products[(i * 5 + 2) % products.length];
+    const pack = p.variants?.[0];
+    const unit = pack?.price ?? p.price;
+    const qty = i % 3 === 0 ? 2 : 1;
+    const items = unit * qty;
+    const fee = items >= 5000 ? 0 : 99;
+    const vendor = accounts.find((a) => a.id === p.vendor_id);
+    return {
+      id: `demo-k-${i}`,
+      ref: `KW-${5008 - i}`,
+      vendor_id: p.vendor_id,
+      seller_name: vendor?.shop_name ?? 'Kashmirwale',
+      lines: [{ slug: p.slug, code: p.code, name: p.name, option: pack?.label ?? 'M', qty, unit, image: p.image }],
+      items_total: items,
+      delivery_fee: fee,
+      total: items + fee,
+      payment_method: method,
+      payment_status,
+      status,
+      buyer: buyers[i % buyers.length],
+      tracking: ['shipped', 'delivered', 'return_requested'].includes(status) ? `Delhivery 14${2300000 + i * 7919}` : null,
+      return_reason: reason,
+      created_at: new Date(now - ((deliveredDaysAgo ?? 0) + 4 + i * 0.3) * day).toISOString(),
+      delivered_at: deliveredDaysAgo === null ? null : new Date(now - deliveredDaysAgo * day).toISOString(),
+    };
+  });
+  return { accounts, products, orders, categories, protect };
 }
 
 let db: ReturnType<typeof seedDemo> | null = null;
 const store = () => (db ??= seedDemo());
 const wait = () => new Promise((r) => setTimeout(r, 250));
 
+/** Demo Protect orders: the seeded ones, plus any placed through checkout in this browser. */
+function demoProtect(): ProtectOrder[] {
+  const mine = readSavedOrders().map((o) => o.order).filter(Boolean) as ProtectOrder[];
+  return [...mine, ...store().protect];
+}
+function patchDemoProtect(id: string, patch: (o: ProtectOrder) => Partial<ProtectOrder>) {
+  const o = demoProtect().find((x) => x.id === id);
+  if (!o) throw new Error('Order not found');
+  if (o.demo) updateSavedOrder(o.ref, patch(o));
+  else store().protect = store().protect.map((x) => (x.id === id ? { ...x, ...patch(x) } : x));
+}
+
 export const demoApi: AdminApi = {
   mode: 'demo',
+  async listProtectOrders(vendorId) {
+    await wait();
+    return demoProtect().filter((o) => !vendorId || o.vendor_id === vendorId).map((o) => ({ ...o }));
+  },
+  async setProtectStatus(id, status, tracking) {
+    await wait();
+    patchDemoProtect(id, (o) => {
+      if (status === 'shipped' && !(tracking?.trim() || o.tracking)) throw new Error('Add the courier and tracking number before marking shipped');
+      return {
+        status,
+        tracking: tracking?.trim() || o.tracking,
+        delivered_at: status === 'delivered' ? o.delivered_at ?? new Date().toISOString() : o.delivered_at,
+        payment_status: status === 'delivered' && o.payment_method === 'cod' && o.payment_status === 'pending' ? 'held' : o.payment_status,
+      };
+    });
+  },
+  async setProtectPayment(id, payment) {
+    await wait();
+    patchDemoProtect(id, (o) => {
+      if (o.payment_status !== 'held') throw new Error('There is no held payment on this order');
+      if (payment === 'released' && (o.status !== 'delivered' || !o.delivered_at || Date.now() <= new Date(o.delivered_at).getTime() + 7 * 86_400_000)) {
+        throw new Error('Release the payout after the 7-day return window');
+      }
+      return payment === 'released'
+        ? { payment_status: 'released' }
+        : { payment_status: 'refunded', status: o.status === 'return_requested' || o.status === 'delivered' ? 'returned' : 'cancelled' };
+    });
+  },
   async listProducts(vendorId) {
     await wait();
     return store().products.filter((p) => !vendorId || p.vendor_id === vendorId).map((p) => ({ ...p }));

@@ -7,6 +7,8 @@ import { Container } from './store/sections';
 
 const help = [
   { href: '/contact', label: 'Help & FAQs' },
+  { href: '/protect', label: 'Kashmirwale Protect' },
+  { href: '/orders', label: 'My orders' },
   { href: '/shipping-return-policy', label: 'Shipping & Returns' },
   { href: '/terms', label: 'Terms' },
   { href: '/privacy-policy', label: 'Privacy' },

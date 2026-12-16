@@ -16,6 +16,8 @@ import { CategoryEditor } from './category-editor';
 import { AdminShell, type NavItem } from './shell';
 import { Btn, Card, Chip, DailyBars, Empty, ErrorBanner, ListSkeleton, PageHeader, Segmented, StatCard, Thumb, inr, timeAgo } from './kit';
 import { OrdersView } from './orders-view';
+import { ProtectOrdersView } from './protect-orders';
+import { payoutDue, type ProtectOrder } from '@/lib/protect';
 import { Checklist, ProductEditor } from './product-editor';
 
 type Tab = 'home' | 'review' | 'products' | 'sellers' | 'orders' | 'categories';
@@ -46,6 +48,7 @@ export function OwnerPanel({ api, me, onSignOut, banner }: { api: AdminApi; me: 
   const [categories, setCategories] = useState<Category[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [protect, setProtect] = useState<ProtectOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ product: Product | null } | null>(null);
@@ -54,7 +57,8 @@ export function OwnerPanel({ api, me, onSignOut, banner }: { api: AdminApi; me: 
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [p, c, a, o] = await Promise.all([api.listProducts(), api.listCategories(), api.listAccounts(), api.listOrders()]);
+      const [p, c, a, o, k] = await Promise.all([api.listProducts(), api.listCategories(), api.listAccounts(), api.listOrders(), api.listProtectOrders()]);
+      setProtect(k);
       setProducts(p);
       setCategories(c);
       setAccounts(a);
@@ -78,7 +82,7 @@ export function OwnerPanel({ api, me, onSignOut, banner }: { api: AdminApi; me: 
   const vendors = accounts.filter((a) => a.role === 'vendor');
   const queue = products.filter((p) => listingStatus(p) === 'review');
   const pendingVendors = vendors.filter((v) => v.status === 'pending');
-  const newOrders = orders.filter((o) => o.status === 'new');
+  const ownerTodo = protect.filter((o) => o.status === 'return_requested' || payoutDue(o) || (o.status === 'cancelled' && o.payment_status === 'held')).length;
   const shop = useMemo(() => new Map(accounts.map((a) => [a.id, a.shop_name])), [accounts]);
 
   const nav: NavItem<Tab>[] = [
@@ -86,7 +90,7 @@ export function OwnerPanel({ api, me, onSignOut, banner }: { api: AdminApi; me: 
     { id: 'review', label: 'Review', icon: ClipboardCheck, badge: queue.length },
     { id: 'products', label: 'Products', icon: Boxes },
     { id: 'sellers', label: 'Sellers', icon: Users, badge: pendingVendors.length },
-    { id: 'orders', label: 'Orders', icon: ShoppingBag, badge: newOrders.length },
+    { id: 'orders', label: 'Orders', icon: ShoppingBag, badge: ownerTodo },
     { id: 'categories', label: 'Categories', icon: FolderTree, desktopOnly: true },
   ];
 
@@ -141,8 +145,18 @@ export function OwnerPanel({ api, me, onSignOut, banner }: { api: AdminApi; me: 
 
       {tab === 'orders' && (
         <div className="space-y-4">
-          <PageHeader title="Orders" subtitle="Every WhatsApp order across all sellers." />
-          {loading ? <ListSkeleton /> : <OrdersView api={api} orders={orders} accounts={accounts} showVendor onChanged={done} />}
+          <PageHeader title="Orders" subtitle="Kashmirwale Protect orders across all sellers: returns, refunds and seller payouts." />
+          {loading ? <ListSkeleton /> : (
+            <>
+              <ProtectOrdersView api={api} orders={protect} role="owner" onChanged={done} sellerWhatsapp={new Map(accounts.map((a) => [a.id, a.whatsapp_number]))} />
+          <details className="rounded-2xl border bg-card p-3.5">
+            <summary className="cursor-pointer text-sm font-semibold">WhatsApp enquiries ({orders.length})<span className="ml-2 text-xs font-normal text-muted-foreground">Logged taps on “Order on WhatsApp”, not covered by Protect</span></summary>
+            <div className="mt-3">
+                  <OrdersView api={api} orders={orders} accounts={accounts} showVendor onChanged={done} />
+                </div>
+              </details>
+            </>
+          )}
         </div>
       )}
 

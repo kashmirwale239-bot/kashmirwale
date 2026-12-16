@@ -2,14 +2,15 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Check, MessageCircle, Minus, Plus, Ruler, Share2, ShoppingCart } from 'lucide-react';
+import { Check, Lock, MessageCircle, Minus, Plus, Ruler, Share2, ShoppingCart, Video } from 'lucide-react';
 import { useCart } from '@/lib/local-store';
 import { showSnackbar } from './snackbar';
 import { cn } from '@/lib/utils';
 import { useShare } from '@/lib/use-share';
 import { track } from '@/lib/activity';
 import type { Variant } from '@/lib/types';
-import { orderHref } from '@/lib/whatsapp';
+import { buildWhatsAppGeneralLink, orderHref } from '@/lib/whatsapp';
+import { ProtectBadge } from './protect-badge';
 import { Price } from './price';
 import { WishlistButton } from './wishlist-button';
 
@@ -23,9 +24,12 @@ interface BuyBoxProps {
   department?: string;
   available: boolean;
   url: string;
+  code?: string;
+  vendorWhatsapp?: string | null;
+  shopName?: string | null;
 }
 
-export function BuyBox({ slug, name, price, mrp, sizes, variants = [], department = 'clothing', available, url }: BuyBoxProps) {
+export function BuyBox({ slug, name, price, mrp, sizes, variants = [], department = 'clothing', available, url, code, vendorWhatsapp, shopName }: BuyBoxProps) {
   const hasVariants = variants.length > 0;
   const options = hasVariants ? variants.map((v) => v.label) : sizes.split(',').map((s) => s.trim()).filter(Boolean);
   // Pack sizes: preselect the first available one so the price is concrete. Clothing sizes: buyer must choose.
@@ -38,12 +42,14 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
   const [needSize, setNeedSize] = useState(false);
   const { share, copied } = useShare();
 
-  const href = orderHref(slug, {
-    size: size || undefined,
-    qty,
-    kind: available ? 'order' : 'enquiry',
-    source: 'pdp',
-  });
+  // Available: "Buy now" goes to the protected checkout. Sold out: ask the seller on WhatsApp.
+  const href = available
+    ? `/checkout?buy=${encodeURIComponent(`${slug}|${size}|${qty}`)}`
+    : orderHref(slug, { kind: 'enquiry', source: 'pdp' });
+  const videoHref = buildWhatsAppGeneralLink(
+    `Hello${shopName ? ` ${shopName}` : ''}! Before I order on Kashmirwale, could you send a short video of the actual piece${department === 'clothing' ? ', including the back of the embroidery' : ''}?\n\n${name}${code ? ` (${code})` : ''}${size ? `\n${hasVariants ? 'Pack' : 'Size'}: ${size}` : ''}\n${url}`,
+    vendorWhatsapp
+  );
 
   const cart = useCart();
   const askForSize = () => {
@@ -76,22 +82,27 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
     track({ type: 'order', slug });
   };
 
-  const orderButton = (className?: string) => (
-    <a
-      href={href}
-      onClick={onOrder}
-      target="_blank"
-      rel="nofollow noopener noreferrer"
-      className={cn(
-        'press inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold',
-        available ? 'bg-whatsapp text-white hover:brightness-105' : 'border-2 border-whatsapp text-whatsapp',
-        className
-      )}
-    >
-      <MessageCircle className="h-5 w-5" aria-hidden />
-      {available ? 'Buy now' : 'Ask about restock'}
-    </a>
-  );
+  const orderButton = (className?: string) =>
+    available ? (
+      <Link
+        href={href}
+        onClick={onOrder}
+        rel="nofollow"
+        className={cn('press inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground hover:brightness-110', className)}
+      >
+        <Lock className="h-4 w-4" aria-hidden /> Buy now
+      </Link>
+    ) : (
+      <a
+        href={href}
+        onClick={onOrder}
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        className={cn('press inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-whatsapp text-[15px] font-semibold text-whatsapp', className)}
+      >
+        <MessageCircle className="h-5 w-5" aria-hidden /> Ask about restock
+      </a>
+    );
 
   return (
     <div>
@@ -110,6 +121,7 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
         </div>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">Inclusive of all taxes</p>
+      {available && <ProtectBadge className="mt-2" food={department === 'food'} />}
 
       {options.length > 0 && (
         <div id="size-picker" className="mt-6">
@@ -171,6 +183,22 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
         </div>
       )}
 
+      {available && (
+        <a
+          href={videoHref}
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+          onClick={() => track({ type: 'order', slug })}
+          className="mt-5 flex items-center gap-3 rounded-xl border border-whatsapp/40 bg-whatsapp/5 p-3 text-sm hover:bg-whatsapp/10"
+        >
+          <Video className="h-5 w-5 shrink-0 text-whatsapp" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="font-semibold">Ask for a video of this piece</span>
+            <span className="block text-xs text-muted-foreground">The seller sends a video of the actual item on WhatsApp before you buy.</span>
+          </span>
+        </a>
+      )}
+
       {/* Desktop actions */}
       <div className="mt-6 hidden gap-2.5 lg:flex">
         {cartButton()}
@@ -186,7 +214,7 @@ export function BuyBox({ slug, name, price, mrp, sizes, variants = [], departmen
         </button>
       </div>
       <p className="mt-3 hidden text-xs text-muted-foreground lg:block">
-        “Buy now” opens WhatsApp with this order filled in. Use the cart to order several items in one message. The seller confirms {optionWord}, stock and delivery before you pay.
+        Pay online or choose cash on delivery. Your money is held by Kashmirwale until your return window closes, never paid to the seller up front.
       </p>
 
       {/* Mobile sticky bar */}

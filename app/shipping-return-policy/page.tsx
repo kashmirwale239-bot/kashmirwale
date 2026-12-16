@@ -1,47 +1,64 @@
 import { createLegalPage } from '@/components/legal-page';
+import { PROTECT } from '@/lib/protect';
+import { siteConfig } from '@/lib/site-config';
+import { formatPrice } from '@/lib/whatsapp';
 
 const legal = createLegalPage(
   {
     title: 'Shipping & Return Policy',
-    description: 'Shipping times, charges, and the exchange and return policy of Kashmiri Suits.',
+    description: `Delivery charges and times, cash on delivery, and the ${PROTECT.returnDays}-day return policy for every order on ${siteConfig.name}, backed by ${PROTECT.name}.`,
+    alternates: { canonical: '/shipping-return-policy' },
   },
   {
     title: 'Shipping & Return Policy',
     updated: 'December 2026',
-    intro:
-      'Everything you need to know about how your order travels to you, and what happens if it is not quite right.',
+    intro: `Every order placed through checkout on ${siteConfig.name} is covered by ${PROTECT.name}: your payment is held by Kashmirwale, not the seller, until your return window closes. The same rules apply to every seller. The short version is on the ${PROTECT.name} page (/protect).`,
     sections: [
       {
         heading: 'Shipping within India',
         body: [
-          'We ship across India through trusted courier partners. Orders typically arrive within 3–7 working days after confirmation, and you receive tracking details on WhatsApp as soon as they dispatch.',
-          'Shipping is free within India on orders above ₹5,000; a flat fee may apply below that, which we confirm with you before dispatch.',
+          `Sellers dispatch within ${siteConfig.delivery.dispatchDays} working days, and most orders arrive in ${siteConfig.delivery.india}. Your order page shows the courier and tracking number as soon as the parcel leaves.`,
+          `Delivery is free on orders from ${formatPrice(PROTECT.freeDeliveryFrom)} per seller. Below that, delivery costs ${formatPrice(PROTECT.deliveryFee)}, shown before you pay.`,
+          `Cash on delivery is available in India for orders up to ${formatPrice(PROTECT.codLimit)} per seller. You can pay the courier in cash or by UPI.`,
         ],
       },
       {
         heading: 'International shipping',
         body: [
-          'We ship worldwide on request. Message us on WhatsApp with your location and the pieces you love, and we will quote the shipping cost and time honestly before you commit.',
+          'We ship worldwide on request. Message us with your country and the pieces you want, and we will give you a fixed shipping price and delivery date before you order. International orders are covered by Protect in the same way.',
         ],
       },
       {
-        heading: 'Returns and exchanges',
+        heading: 'Returns',
         body: [
-          'If a suit does not fit, or is not as described, message us on WhatsApp within 7 days of delivery and we will arrange an exchange or refund.',
-          'Suits must be unworn and unwashed, with tags intact. Custom or altered pieces cannot be returned unless there is a defect.',
-          'Refunds are issued to the original payment method within 5–7 working days of the returned piece reaching us.',
+          `Ask for a return from your order page within ${PROTECT.returnDays} days of delivery if the size is wrong, it does not look like the photos, or it is not what you ordered.`,
+          'Clothing must be unworn and unwashed, with tags. Pieces stitched or altered for you can be returned only if they are faulty or not as described.',
+          `If a piece sold as hand-embroidered turns out to be machine work, report it within ${PROTECT.authenticityDays} days of delivery for a full refund, including delivery.`,
         ],
       },
       {
-        heading: 'Damaged or wrong item',
+        heading: 'Damaged, wrong or spoiled items',
         body: [
-          'If your parcel arrives damaged, or you receive a different piece than ordered, message us with a photo within 48 hours and we will make it right — with a replacement or a full refund, whichever you prefer.',
+          `Report a damaged parcel, a wrong item or spoiled food within ${PROTECT.damageHours} hours of delivery, with a photo, and choose a replacement or a full refund.`,
+          'Food cannot be returned once opened, unless it is spoiled, damaged or not as described.',
+        ],
+      },
+      {
+        heading: 'Refunds',
+        body: [
+          `Refunds go back to the way you paid within ${PROTECT.refundBusinessDays} business days of the return reaching the seller. Cash-on-delivery orders are refunded by UPI or bank transfer.`,
         ],
       },
       {
         heading: 'Cancellations',
         body: [
-          'You may cancel an order any time before it is dispatched by messaging us on WhatsApp. Once dispatched, the return process above applies.',
+          'You can cancel any time before your order is shipped: message us with your order number and we refund you in full. Once shipped, the return process above applies.',
+        ],
+      },
+      {
+        heading: 'Orders arranged on WhatsApp',
+        body: [
+          `${PROTECT.name} covers orders placed and paid through checkout on this website. If a seller asks you to pay them directly, do not pay and tell us.`,
         ],
       },
     ],

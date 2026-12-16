@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BadgeCheck, ChevronDown, Hand, MapPin, PackageCheck, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
+import { BadgeCheck, Banknote, ChevronDown, Hand, MapPin, PackageCheck, ShieldCheck, Truck } from 'lucide-react';
 import { getAllProducts, getCategories, getRelated, getProduct, productUrl } from '@/lib/catalog';
 import { siteConfig } from '@/lib/site-config';
+import { PROTECT } from '@/lib/protect';
 import { formatPrice } from '@/lib/whatsapp';
 import { SiteChrome } from '@/components/site-chrome';
 import { SiteFooter } from '@/components/site-footer';
@@ -148,6 +149,9 @@ export default async function ProductPage({ params }: Props) {
                 department={product.department ?? 'clothing'}
                 available={product.available}
                 url={productUrl(product)}
+                code={product.code}
+                vendorWhatsapp={product.vendor_whatsapp}
+                shopName={product.vendor_shop_name}
               />
             </div>
 
@@ -164,11 +168,21 @@ export default async function ProductPage({ params }: Props) {
                 </span>
               </li>
               <li className="flex gap-3 p-3.5">
-                <RotateCcw className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
                 <span>
-                  <span className="font-medium">Returns</span>
+                  <span className="font-medium">{PROTECT.name}</span>
                   <span className="block text-muted-foreground">
-                    See the <Link href="/shipping-return-policy" className="underline">shipping & returns policy</Link>. The seller confirms everything on WhatsApp before you pay.
+                    Your money is held by Kashmirwale until your return window closes. {isFood ? `Damaged or spoiled? Report within ${PROTECT.damageHours} hours for a refund.` : `${PROTECT.returnDays}-day returns, and a full refund if it is not hand work as listed.`}{' '}
+                    <Link href="/protect" className="font-medium text-accent underline">How it works</Link>
+                  </span>
+                </span>
+              </li>
+              <li className="flex gap-3 p-3.5">
+                <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                <span>
+                  <span className="font-medium">Cash on delivery</span>
+                  <span className="block text-muted-foreground">
+                    In India, on orders up to {formatPrice(PROTECT.codLimit)}. Free delivery from {formatPrice(PROTECT.freeDeliveryFrom)}.
                   </span>
                 </span>
               </li>
@@ -205,7 +219,7 @@ export default async function ProductPage({ params }: Props) {
                     },
                 {
                   q: 'How ordering works',
-                  a: `Tap “Order on WhatsApp”. Your chosen ${isFood ? 'pack size' : 'size'} and quantity are sent to the seller with an order reference. The seller confirms stock, delivery date and payment options (UPI, bank transfer, or COD where available) before anything is dispatched.`,
+                  a: `Tap “Buy now”, enter your address and pay online or choose cash on delivery. Kashmirwale holds your payment, the seller ships with tracking, and the seller is paid only after your ${PROTECT.returnDays}-day return window. Want to see the actual piece first? Tap “Ask for a video” and the seller sends one on WhatsApp.`,
                 },
               ].map((f) => (
                 <details key={f.q} className="group py-3.5">

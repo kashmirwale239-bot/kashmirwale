@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight, Hand, MessageCircle, ShieldCheck, Truck } from 'lucide-react';
+import { Banknote, BadgeCheck, ChevronRight, RotateCcw, ShieldCheck } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { ProductCard } from './product-card';
@@ -92,18 +92,19 @@ export function ProductGrid({ products, priorityCount = 4 }: { products: Product
 }
 
 const TRUST = [
-  { icon: Hand, title: 'Made in Kashmir', text: 'By the artisans who sell here' },
-  { icon: ShieldCheck, title: 'Every listing reviewed', text: 'Checked before it goes live' },
-  { icon: MessageCircle, title: 'Order on WhatsApp', text: 'Talk to the seller directly' },
-  { icon: Truck, title: 'Ships across India', text: 'Worldwide on request' },
+  { icon: ShieldCheck, title: 'Money held until delivery', text: 'Kashmirwale Protect on every order', href: '/protect' },
+  { icon: RotateCcw, title: '7-day easy returns', text: 'One policy for every seller', href: '/protect' },
+  { icon: Banknote, title: 'Cash on delivery', text: 'Check it, then pay', href: '/protect' },
+  { icon: BadgeCheck, title: 'Every listing reviewed', text: 'Hand or machine work, labelled', href: '/our-story' },
 ];
 
 export function TrustStrip({ className }: { className?: string }) {
   return (
     <div className={cn('rail px-4 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0', className)}>
-      {TRUST.map(({ icon: Icon, title, text }) => (
-        <div
+      {TRUST.map(({ icon: Icon, title, text, href }) => (
+        <Link
           key={title}
+          href={href}
           className="flex w-[64vw] max-w-[260px] shrink-0 items-center gap-3 rounded-xl border bg-card px-3.5 py-3 sm:w-auto sm:max-w-none"
         >
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-accent">
@@ -113,7 +114,7 @@ export function TrustStrip({ className }: { className?: string }) {
             <span className="block text-[13px] font-semibold leading-tight">{title}</span>
             <span className="block truncate text-xs text-muted-foreground">{text}</span>
           </span>
-        </div>
+        </Link>
       ))}
     </div>
   );

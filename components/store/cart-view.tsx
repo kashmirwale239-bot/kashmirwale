@@ -3,16 +3,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { BadgeCheck, MessageCircle, Minus, Plus, ShieldCheck, ShoppingCart, Trash2 } from 'lucide-react';
+import { BadgeCheck, Lock, MessageCircle, Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
 import { useCart } from '@/lib/local-store';
 import type { Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { formatPrice } from '@/lib/whatsapp';
 import { showSnackbar } from './snackbar';
+import { ProtectSeal } from './protect-badge';
+import { PROTECT, deliveryFee } from '@/lib/protect';
 
 /**
- * The cart. Items from different sellers are grouped, because each seller confirms and
- * ships their own order on WhatsApp: one "Order" button per seller, one message each.
+ * The cart. Items are grouped by seller (each seller ships their own parcel). One
+ * "Checkout" pays for everything through Kashmirwale Protect; ordering a seller's items
+ * on WhatsApp is still offered, as a secondary option.
  */
 export function CartView() {
   const cart = useCart();
@@ -62,7 +65,7 @@ export function CartView() {
       <div className="rounded-2xl border border-dashed px-6 py-14 text-center">
         <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" aria-hidden />
         <p className="mt-3 text-lg font-semibold">Your cart is empty</p>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Add suits, saffron or dry fruits, then order them together on WhatsApp.</p>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Add suits, saffron or dry fruits, then check out once. Your money is held by Kashmirwale until delivery.</p>
         <Link href="/shop" className="press mt-5 inline-flex h-11 items-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground">
           Start shopping
         </Link>
@@ -81,7 +84,9 @@ export function CartView() {
     }
     g.lines.push(l);
   }
-  const grand = lines.reduce((s, l) => s + l.unit * l.qty, 0);
+  const items = lines.reduce((s, l) => s + l.unit * l.qty, 0);
+  const fees = groups.reduce((s, g) => s + deliveryFee(g.lines.reduce((t, l) => t + l.unit * l.qty, 0)), 0);
+  const grand = items + fees;
   const savings = lines.reduce((s, l) => s + (l.mrp && l.mrp > l.unit ? (l.mrp - l.unit) * l.qty : 0), 0);
 
   return (
@@ -152,14 +157,13 @@ export function CartView() {
                   target="_blank"
                   rel="nofollow noopener noreferrer"
                   onClick={() => {
-                    // The order is now with the seller on WhatsApp: clear these lines from the cart.
                     setTimeout(() => cart.removeMany(g.lines), 400);
-                    showSnackbar(`Order sent to ${g.name} on WhatsApp`);
+                    showSnackbar(`Sent to ${g.name} on WhatsApp`);
                   }}
-                  className="press inline-flex h-11 items-center gap-2 rounded-xl bg-whatsapp px-4 text-sm font-semibold text-white hover:brightness-105"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-whatsapp"
+                  title="Orders placed on WhatsApp are not covered by Kashmirwale Protect"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden />
-                  {groups.length > 1 ? `Order from this seller` : 'Order on WhatsApp'}
+                  <MessageCircle className="h-4 w-4" aria-hidden /> Order on WhatsApp instead
                 </a>
               </footer>
             </section>
@@ -171,23 +175,39 @@ export function CartView() {
         <div className="rounded-2xl border bg-card p-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Price details</p>
           <dl className="mt-3 space-y-2 text-sm">
-            <div className="flex justify-between"><dt>Items ({cart.count})</dt><dd className="tabular-nums">{formatPrice(grand + savings)}</dd></div>
+            <div className="flex justify-between"><dt>Items ({cart.count})</dt><dd className="tabular-nums">{formatPrice(items + savings)}</dd></div>
             {savings > 0 && <div className="flex justify-between text-success"><dt>Discount</dt><dd className="tabular-nums">− {formatPrice(savings)}</dd></div>}
-            <div className="flex justify-between"><dt>Delivery</dt><dd className="text-muted-foreground">Confirmed by seller</dd></div>
+            <div className="flex justify-between"><dt>Delivery</dt><dd className={cn('tabular-nums', !fees && 'font-semibold text-success')}>{fees ? formatPrice(fees) : 'Free'}</dd></div>
             <div className="flex justify-between border-t pt-2 text-base font-bold"><dt>Total</dt><dd className="tabular-nums">{formatPrice(grand)}</dd></div>
           </dl>
           {savings > 0 && <p className="mt-2 rounded-lg bg-success/10 px-3 py-2 text-xs font-semibold text-success">You save {formatPrice(savings)} on this order</p>}
+          <Link
+            href="/checkout"
+            className="press mt-4 hidden h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground hover:brightness-110 lg:inline-flex"
+          >
+            <Lock className="h-4 w-4" aria-hidden /> Checkout
+          </Link>
           {groups.length > 1 && (
-            <p className={cn('mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900')}>
-              Your cart has items from {groups.length} sellers. Each seller confirms and ships their own order, so tap “Order” once for each seller.
+            <p className="mt-3 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
+              Items from {groups.length} sellers arrive as {groups.length} parcels. You pay once.
             </p>
           )}
-          <p className="mt-3 flex gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden />
-            Every listing is reviewed. The seller confirms stock, delivery and payment on WhatsApp before you pay.
-          </p>
+          <ProtectSeal compact className="mt-4" />
         </div>
       </aside>
+
+      {/* Mobile sticky checkout */}
+      <div className="fixed inset-x-0 z-40 border-t bg-background/95 px-3 pt-2.5 backdrop-blur lg:hidden" style={{ bottom: "calc(var(--bottom-nav-h) + env(safe-area-inset-bottom))" }}>
+        <div className="flex items-center gap-3 pb-2.5">
+          <div>
+            <p className="text-lg font-bold leading-tight tabular-nums">{formatPrice(grand)}</p>
+            <p className="text-[11px] font-semibold text-accent">{PROTECT.name}</p>
+          </div>
+          <Link href="/checkout" className="press inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-[15px] font-semibold text-primary-foreground">
+            <Lock className="h-4 w-4" aria-hidden /> Checkout
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

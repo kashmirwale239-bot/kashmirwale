@@ -10,8 +10,9 @@ import { AccountLogin } from './account-login';
 import { OwnerPanel } from './owner-panel';
 import { VendorPanel } from './vendor-panel';
 
-/** Demo previews are for development only: they never touch the database. */
-export const demoAllowed = process.env.NODE_ENV !== 'production';
+/** Demo previews never touch the database. See lib/demo-mode.ts for when they are allowed. */
+import { demoAllowed } from '@/lib/demo-mode';
+export { demoAllowed };
 
 export function AdminApp() {
   const params = useSearchParams();

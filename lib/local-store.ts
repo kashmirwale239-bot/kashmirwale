@@ -6,6 +6,7 @@
  */
 import { useCallback, useSyncExternalStore } from 'react';
 import { displayCurrencies } from './site-config';
+import type { ProtectOrder } from './protect';
 
 type Listener = () => void;
 const listeners = new Map<string, Set<Listener>>();
@@ -146,4 +147,53 @@ export function useCart() {
     removeMany: (lines: { slug: string; option: string }[]) =>
       set(read<CartItem[]>(CART, []).filter((i) => !lines.some((l) => sameLine(i, l.slug, l.option)))),
   };
+}
+
+// ---------- Protect orders placed on this device ----------
+const ORDERS = 'ks:orders';
+const BUYER = 'ks:buyer';
+
+/**
+ * The buyer's own order links (ref + secret token), so "My orders" works without a login.
+ * In demo mode (no database) the whole order is kept here too, and the demo owner and
+ * seller panels on the same browser read and update it.
+ */
+export interface SavedOrder {
+  ref: string;
+  token: string;
+  total: number;
+  seller_name: string;
+  created_at: string;
+  order?: ProtectOrder;
+}
+const NO_ORDERS: SavedOrder[] = [];
+
+export function readSavedOrders(): SavedOrder[] {
+  return read<SavedOrder[]>(ORDERS, []);
+}
+
+export function saveOrders(list: SavedOrder[]) {
+  const cur = readSavedOrders().filter((o) => !list.some((n) => n.ref === o.ref));
+  write(ORDERS, [...list, ...cur].slice(0, 100));
+}
+
+/** Demo only: change a demo order kept in this browser. */
+export function updateSavedOrder(ref: string, patch: Partial<ProtectOrder>) {
+  write(
+    ORDERS,
+    readSavedOrders().map((o) => (o.ref === ref && o.order ? { ...o, order: { ...o.order, ...patch } } : o))
+  );
+}
+
+export function useSavedOrders() {
+  const [orders] = useStored<SavedOrder[]>(ORDERS, NO_ORDERS);
+  return orders;
+}
+
+/** Delivery details remembered on this device for the next checkout. */
+export function readBuyer<T>(fallback: T): T {
+  return read<T>(BUYER, fallback);
+}
+export function saveBuyer<T>(b: T) {
+  write(BUYER, b);
 }
