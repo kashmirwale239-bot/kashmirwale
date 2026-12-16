@@ -19,7 +19,7 @@ const legal = createLegalPage(
         body: [
           `Sellers dispatch within ${siteConfig.delivery.dispatchDays} working days, and most orders arrive in ${siteConfig.delivery.india}. Your order page shows the courier and tracking number as soon as the parcel leaves.`,
           `Delivery is free on orders from ${formatPrice(PROTECT.freeDeliveryFrom)} per seller. Below that, delivery costs ${formatPrice(PROTECT.deliveryFee)}, shown before you pay.`,
-          `Cash on delivery is available in India for orders up to ${formatPrice(PROTECT.codLimit)} per seller. You pay the seller's courier in cash or by UPI. If a cash-on-delivery order is returned, the seller refunds you by UPI or bank transfer, and Kashmirwale follows it up until you are refunded.`,
+          `Cash on delivery is available in India for orders up to ${formatPrice(PROTECT.codLimit)} per seller. You pay the seller's courier in cash or by UPI. If a cash-on-delivery order is returned, the seller refunds you by UPI or bank transfer. If the seller has not refunded you within ${PROTECT.refundBusinessDays} business days of the return reaching them, Kashmirwale refunds you itself.`,
         ],
       },
       {

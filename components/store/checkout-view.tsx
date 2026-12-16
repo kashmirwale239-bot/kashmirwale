@@ -340,7 +340,7 @@ export function CheckoutView() {
               onSelect={() => setPayment('cod')}
               icon={Banknote}
               title="Cash on delivery"
-              text={codOk ? 'Pay the courier in cash or UPI when the parcel reaches you. Check it before you pay. Returns are refunded by the seller.' : `Available for orders up to ${formatPrice(PROTECT.codLimit)} per seller, in India.`}
+              text={codOk ? 'Pay the courier in cash or UPI when the parcel reaches you. Check it before you pay. Returns are refunded, guaranteed by Kashmirwale.' : `Available for orders up to ${formatPrice(PROTECT.codLimit)} per seller, in India.`}
             />
           </div>
           {errors.payment && <p className="mt-2 text-xs font-medium text-destructive">{errors.payment}</p>}

@@ -331,7 +331,10 @@ function OrderCard({
         </div>
       )}
       {owner && o.payment_status === 'collected' && o.status === 'return_requested' && (
-        <p className="mt-2 text-xs text-muted-foreground">Cash on delivery: the seller has the money and must refund the buyer once the parcel is back. Mark it refunded when the buyer confirms.</p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Cash on delivery: the seller has the money and must refund the buyer within {PROTECT.refundBusinessDays} business days of the parcel coming back.
+          If they do not, Kashmirwale refunds the buyer (our promise) and recovers {inr(o.total)} from the seller.
+        </p>
       )}
       {owner && (o.payment_status === 'held' || o.payment_status === 'collected') && (o.status === 'return_requested' || o.status === 'cancelled') && (
         <div className="mt-3 flex gap-2">
@@ -350,6 +353,21 @@ function OrderCard({
           >
             {o.payment_status === 'collected' ? 'Seller refunded buyer' : `Refund ${inr(o.total)}`}
           </Btn>
+          {o.payment_status === 'collected' && (
+            <Btn
+              size="sm"
+              variant="ghost"
+              disabled={busy}
+              onClick={() =>
+                confirmMoney(
+                  `Kashmirwale refunds ${inr(o.total)} to ${o.buyer.name} for ${o.ref}? Do this after you have sent the money, then recover ${inr(o.total)} from ${o.seller_name}.`,
+                  () => onPayment('refunded')
+                )
+              }
+            >
+              We refunded ({inr(o.total)} to recover)
+            </Btn>
+          )}
           {o.status === 'return_requested' && (
             <Btn size="sm" variant="ghost" disabled={busy} onClick={() => onStatus('delivered')}>Reject return</Btn>
           )}

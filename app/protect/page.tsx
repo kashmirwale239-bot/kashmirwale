@@ -21,7 +21,7 @@ const STEPS = [
   { icon: CreditCard, title: 'You choose how to pay', text: 'Pay on delivery after you see the parcel, or pay Kashmirwale online with UPI, card or net banking. Nobody asks you to pay a seller in advance.' },
   { icon: Truck, title: 'The seller ships', text: 'The seller packs your order and adds a courier tracking number, which you see on your order page.' },
   { icon: PackageCheck, title: 'You check it', text: `You have ${PROTECT.returnDays} days after delivery to return it, and ${PROTECT.authenticityDays} days to claim it is not hand work as listed.` },
-  { icon: ShieldCheck, title: 'Returns are handled by us', text: 'If you return it, you get your money back. Paid online? We hold it and refund you ourselves. Paid on delivery? The seller refunds you and we follow it up.' },
+  { icon: ShieldCheck, title: 'Returns are handled by us', text: 'If you return it, you get your money back. Paid online? We hold it and refund you ourselves. Paid on delivery? If the seller does not refund you in time, we refund you ourselves.' },
 ];
 
 const RULES: { heading: string; body: string[] }[] = [
@@ -52,7 +52,7 @@ const RULES: { heading: string; body: string[] }[] = [
     body: [
       `Refunds are made within ${PROTECT.refundBusinessDays} business days of the return reaching the seller.`,
       'Paid online: Kashmirwale holds your money until the return window closes and refunds you directly, so your refund never depends on the seller agreeing.',
-      'Paid on delivery: the seller has the cash, so the seller refunds you by UPI or bank transfer. You raise the return with Kashmirwale, not the seller, and we follow it up until you are refunded.',
+      `Paid on delivery: you raise the return with Kashmirwale, not the seller. The seller refunds you by UPI or bank transfer. If the seller has not refunded you within ${PROTECT.refundBusinessDays} business days of the return reaching them, Kashmirwale refunds you itself. Either way, you get your money back.`,
     ],
   },
   {
