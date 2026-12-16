@@ -133,3 +133,5 @@ Open http://localhost:3000 for the storefront and /admin for the dashboard.
 - **Brand colours & fonts** — `app/globals.css` (CSS variables) and `app/layout.tsx` (fonts).
 - **Sample content** — testimonials in `components/testimonials.tsx`; legal pages in `app/privacy-policy`, `app/terms`, `app/shipping-return-policy` (review the template wording before going live).
 - **Images** — upload from the admin dashboard (stored in Supabase Storage) or paste any image URL.
+#   k a s h m i r w a l e  
+ 
