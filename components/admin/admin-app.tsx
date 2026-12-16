@@ -11,7 +11,7 @@ import { OwnerPanel } from './owner-panel';
 import { VendorPanel } from './vendor-panel';
 
 /** Demo previews never touch the database. See lib/demo-mode.ts for when they are allowed. */
-import { demoAllowed } from '@/lib/demo-mode';
+import { demoAllowed, hasDatabase } from '@/lib/demo-mode';
 export { demoAllowed };
 
 export function AdminApp() {
@@ -20,10 +20,38 @@ export function AdminApp() {
   if (demoAllowed && (demo === 'owner' || demo === 'seller' || demo === 'seller-pending')) {
     return <DemoAdmin which={demo} />;
   }
+  if (!hasDatabase) return <NoDatabase />;
   return (
     <AccountProvider>
       <LiveAdmin />
     </AccountProvider>
+  );
+}
+
+/** Before Supabase is connected there are no accounts: offer the sample-data panels instead. */
+function NoDatabase() {
+  const links = [
+    { href: '/admin?demo=owner', title: 'Owner dashboard', text: 'Review listings, approve sellers, handle Protect orders, refunds and payouts.' },
+    { href: '/admin?demo=seller', title: 'Seller dashboard', text: 'Add products, see orders, confirm and ship with tracking.' },
+    { href: '/admin?demo=seller-pending', title: 'New seller', text: 'What a seller sees while waiting for approval.' },
+  ];
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[hsl(40_20%_96%)] p-4 font-sans">
+      <div className="w-full max-w-md">
+        <Link href="/" className="font-brand text-3xl font-semibold">Kashmirwale</Link>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Logins start working once the database is connected. Until then, try the dashboards with sample data. Nothing you do here is saved.
+        </p>
+        <div className="mt-5 space-y-2.5">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="block rounded-2xl border bg-card p-4 hover:border-foreground/30">
+              <p className="font-semibold">{l.title}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">{l.text}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
