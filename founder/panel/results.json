@@ -1,0 +1,237 @@
+{
+ "business": "Kashmirwale: an online marketplace for genuine Kashmiri products, launching with hand-embroidered Kashmiri women's suits",
+ "seed": 13323,
+ "dealt": 100,
+ "answered": 100,
+ "skipped": [],
+ "buys": 1,
+ "passes": 99,
+ "buy_rate": 0.01,
+ "by_segment": [
+  [
+   "Affluent household, festive and wedding buyer",
+   25,
+   0.04
+  ],
+  [
+   "Salaried urban woman buying for herself",
+   35,
+   0.0
+  ],
+  [
+   "Indian diaspora buying from abroad (income converted to rupees)",
+   15,
+   0.0
+  ],
+  [
+   "Tier-2 city or homemaker, careful spender",
+   25,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Instagram boutique buyer",
+   15,
+   0.06666666666666667
+  ],
+  [
+   "Reads every review",
+   10,
+   0.0
+  ],
+  [
+   "Wedding or festival planner",
+   13,
+   0.0
+  ],
+  [
+   "Marketplace loyalist",
+   18,
+   0.0
+  ],
+  [
+   "Gift buyer",
+   12,
+   0.0
+  ],
+  [
+   "Authenticity seeker",
+   18,
+   0.0
+  ],
+  [
+   "Deal hunter",
+   14,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$2,962,000 and up",
+   34,
+   0.029411764705882353
+  ],
+  [
+   "under $840,000",
+   33,
+   0.0
+  ],
+  [
+   "$840,000 to $2,962,000",
+   33,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "trust",
+   93,
+   [
+    "It's a new site with no ratings and no buyer photos, and I'd be paying ₹6,000 to ₹9,000 by UPI to a stranger on WhatsApp. I'd rather pay a bit more on Myntra or a brand site where returns are guaranteed.",
+    "I like that they say hand or machine upfront with close-ups, but I've already been burned by a suit that looked nothing like the photo. For ₹7,000-8,000 for a wedding, I'm not paying UPI to a seller I've never heard of when returns are just 'agreed on WhatsApp'."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ],
+  [
+   "price",
+   5,
+   [
+    "Six to nine thousand for one unstitched suit is a lot for our house when Meesho has Kashmiri-looking ones under ₹1,500, and I would still have to pay the tailor. I might save the link for a wedding gift later, but not this month.",
+    "I loved the sozni work I saw in Srinagar, but ₹6,000 to ₹9,000 for an unstitched suit, with shipping still to be haggled over on WhatsApp and no sale price, is not how I shop. I can get a Kashmiri-looking suit on Flipkart or Meesho for under ₹1,500 with free delivery and easy returns."
+   ],
+   [
+    "P010",
+    "P034"
+   ]
+  ],
+  [
+   "convenience",
+   1,
+   [
+    "I buy festive and wedding wear on Myntra because returns are one tap and COD just works. Chatting with an unknown seller on WhatsApp and paying ₹7,000 by UPI upfront, with returns 'agreed on WhatsApp', is too much hassle and risk for a suit I've only seen in photos."
+   ],
+   [
+    "P016"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "need",
+   1,
+   [
+    "It's wedding season and I already buy this way, browse then chat on WhatsApp and pay UPI, so one ₹7,000 to ₹8,000 sozni suit is a small risk for me. The hand-made versus machine-made label is the first thing I'd test, and I'd ask the seller for a video before paying."
+   ],
+   [
+    "P100"
+   ]
+  ]
+ ],
+ "flip": [
+  "A written return and refund policy from Kashmirwale itself, not the seller, plus lots of real reviews with photos from buyers. Cash on delivery for my PIN code would also help.",
+  "A fixed written return or refund guarantee backed by Kashmirwale itself, not the seller, plus a live video call showing the actual piece before I pay.",
+  "Paying through Kashmirwale itself, not the seller, with the money held until I receive the suit and a written return or refund promise that covers international orders.",
+  "A written return and refund policy from Kashmirwale itself, not the seller, with cash on delivery to my PIN code so I can check the suit before paying.",
+  "A written return and refund policy from Kashmirwale itself, not left to each seller, plus cash on delivery to my PIN code.",
+  "A written guarantee from Kashmirwale itself, not the seller, that I get a full refund if it isn't hand-embroidered, plus real buyer reviews with photos or a reel showing the artisan making my piece.",
+  "Guaranteed cash on delivery to my PIN code plus a written return policy backed by Kashmirwale itself, not the seller, along with real customer reviews or a cousin who has bought from them.",
+  "Paying through Kashmirwale itself, with my money held until the suit is delivered and a full refund if it isn't, plus a clear international shipping price and delivery date shown before I order.",
+  "A written refund guarantee backed by Kashmirwale itself (not each seller), plus a fixed international shipping price shown upfront and card or PayPal checkout, ideally with a first-order discount.",
+  "A proper return or refund promise from Kashmirwale itself, plus cash on delivery for my PIN code, so my family group can't say I got cheated.",
+  "Cash on delivery for my PIN code with a written return policy, plus real customer reviews or unboxing videos from buyers I can check, so I can see the embroidery before my money goes.",
+  "Proper on-site checkout with Kashmirwale itself holding the payment until delivery (or COD at my PIN code), plus a written return and on-time delivery guarantee.",
+  "Cash on delivery for my PIN code, or a clear written return policy backed by Kashmirwale itself, not left to the seller.",
+  "A quick video call with the seller showing the back of the embroidery on the actual piece, plus a fixed international shipping price and a written refund promise from Kashmirwale itself, not just the seller.",
+  "Checkout on the website with card or PayPal, where Kashmirwale holds the money until I receive the suit, a written return policy, and shipping to my country shown upfront, ideally with a launch discount.",
+  "A written, platform-backed return policy (say 7-day easy returns handled by Kashmirwale, not the seller) plus COD everywhere, or the same suits listed on Myntra or Amazon.",
+  "A fixed, written return and refund policy backed by Kashmirwale itself (not each seller), plus a good number of verified reviews with buyer photos, including from diaspora customers who got international delivery.",
+  "A written return or refund guarantee from Kashmirwale itself, not the seller, that covers buyers abroad, plus a short video of the actual piece being shown up close before I pay.",
+  "A written return policy from Kashmirwale itself (not the seller) that refunds me if an expert finds the embroidery isn't hand-made, plus a tracked shipment or COD to my PIN code so I'm not paying fully upfront.",
+  "A clear written return or replacement guarantee from Kashmirwale itself, not the seller, plus a promised delivery date and gift-ready packaging.",
+  "Cash on delivery for my PIN code, or Kashmirwale itself holding the payment and guaranteeing a refund if the suit is not as shown or does not arrive on time.",
+  "Cash on delivery for my PIN code, or Kashmirwale holding the payment until I get the suit, plus a written return policy and real customer reviews with photos.",
+  "A written return or refund guarantee from Kashmirwale itself (not left to the seller), with secure payment held until I receive and approve the suit.",
+  "A fixed written return and refund policy backed by Kashmirwale itself, plus hundreds of reviews with customer photos, so my family group would say it's safe.",
+  "A written guarantee from Kashmirwale itself, not the seller: full refund if the embroidery turns out to be machine work or doesn't match the photos, ideally with COD or payment held until I've seen it, plus a short video of the actual piece and the artisan.",
+  "A clear written return or refund promise from Kashmirwale itself, plus real customer videos or reviews I can forward to my family group, or COD on my first order.",
+  "Cash on delivery for my PIN code plus a written return or refund promise from Kashmirwale itself (not the seller) if the embroidery isn't hand-made as listed or the parcel doesn't arrive.",
+  "A fixed return policy from Kashmirwale itself, not each seller, plus lots of verified ratings with photos from real buyers on each listing.",
+  "A clear written return or exchange promise from Kashmirwale itself, not left to each seller, plus cash on delivery for my PIN code.",
+  "A written, fixed return or refund guarantee backed by Kashmirwale itself (not the seller), with cash on delivery to my PIN code and gift-ready packaging.",
+  "A written, platform-backed return and refund policy with tracked shipping and COD everywhere, so Kashmirwale itself refunds me if the suit doesn't match the photos or doesn't arrive.",
+  "A proper return policy run by Kashmirwale itself, a full refund if the embroidery isn't hand-made as listed, with cash on delivery available everywhere, or the same suits listed on Myntra or Amazon.",
+  "Cash on delivery at my PIN code, or a written authenticity guarantee from Kashmirwale itself with a full refund if the embroidery turns out to be machine-made.",
+  "A festive or wedding-season sale of around 20% off with free shipping and a written return policy, shown on the listing before I have to start chatting.",
+  "Lots of verified reviews with real customer photos, plus a written return and refund policy that Kashmirwale itself guarantees, not each seller.",
+  "Cash on delivery for my PIN code, or Kashmirwale itself promising a refund if the parcel is lost or the suit doesn't match the photos.",
+  "A clear return and refund policy guaranteed by Kashmirwale itself, not the seller, with cash on delivery or free shipping, plus a festive discount.",
+  "A written return/refund policy and guaranteed cash on delivery or payment held by Kashmirwale until I receive the suit, with tracked delivery.",
+  "A proper guarantee from Kashmirwale itself, not the seller: if it's not hand-embroidered or doesn't match the photos, a full refund including return shipping, plus a short video of the actual piece showing the reverse side of the embroidery before I pay.",
+  "A written return or refund policy from Kashmirwale itself, not the seller, plus real customer reviews or a friend who has ordered, and cash on delivery for my PIN code.",
+  "A clear written return and refund policy covering international orders, backed by Kashmirwale itself, plus lots of reviews with real buyer photos.",
+  "A written return and refund guarantee from Kashmirwale itself (not the seller), with cash on delivery everywhere, so I can check the embroidery before my money is gone.",
+  "Cash on delivery for my PIN code, or Kashmirwale holding the payment and guaranteeing a refund if the embroidery is not as described, plus a cousin or friend who has already bought from them.",
+  "A written return and refund policy from Kashmirwale itself, not each seller, plus a fixed international shipping price shown upfront, ideally with a first-order discount.",
+  "Kashmirwale itself guaranteeing it: a written hand-embroidery authenticity certificate with a full refund from Kashmirwale if it's machine work, plus gift packaging and a guaranteed delivery date before the occasion.",
+  "A clear written return policy backed by Kashmirwale itself, not each seller, with cash on delivery for my PIN code and real customer reviews with photos.",
+  "A written return and refund policy backed by Kashmirwale itself, not the seller, say a 7-day return with pickup, plus cash on delivery at my PIN code.",
+  "A proper return or refund guarantee from Kashmirwale itself, not left to the seller, plus a video call or reel of the exact piece so I know it's genuinely hand-embroidered.",
+  "Cash on delivery or payment held by Kashmirwale until I receive and check the suit, with a written return policy.",
+  "A clear written return or refund policy backed by Kashmirwale itself (not the seller), ideally with cash on delivery for my PIN code.",
+  "Payment held by Kashmirwale itself (or cash on delivery to my PIN) with a written full refund if an independent check shows the work is not hand-embroidered, ideally with a GI or craft certificate for the piece.",
+  "A written return or refund promise from Kashmirwale itself, not each seller, plus card or international payment and gift packing with a guaranteed delivery date.",
+  "A written return policy on the site that the platform itself guarantees, plus plenty of reviews with photos from real buyers on each listing.",
+  "A clear written return or exchange promise from Kashmirwale itself, plus a short video call or live video of the actual suit before I pay, and a decent piece around ₹4,000 to start with.",
+  "Cash on delivery for my PIN code, or Kashmirwale itself holding my money and promising a full refund if the embroidery isn't hand-made. A short video of the reverse side of the actual piece would help too.",
+  "A written money-back guarantee from Kashmirwale itself (not the seller) if the piece is found to be machine-made, ideally with payment held by the platform or cash on delivery for my PIN code.",
+  "A clear published international shipping price and delivery guarantee, plus a written return or refund policy backed by Kashmirwale itself rather than whatever the seller agrees on chat.",
+  "Lots of verified buyer reviews with real photos, plus a written return and refund policy that covers international orders with tracked, insured shipping at a price I can see before I chat.",
+  "A clear written return and refund policy guaranteed by Kashmirwale itself, plus lots of reviews with real buyer photos on each listing.",
+  "A written hand-made guarantee from Kashmirwale itself with a full refund if it turns out to be machine work, plus a video of the artisan working on my actual piece.",
+  "A written, platform-backed return or refund guarantee from Kashmirwale itself, plus gift-ready packaging and a guaranteed delivery date.",
+  "A written, platform-backed return or refund guarantee with an authenticity promise, plus a guaranteed delivery date (or stitching service) so I could order for a wedding with confidence.",
+  "Cash on delivery for my PIN code, or Kashmirwale itself promising a refund if the suit isn't hand-embroidered as listed, plus real customer reviews with photos.",
+  "A clear written return or refund policy from Kashmirwale itself, not left to the seller, with cash on delivery to my PIN code, or a relative who has already bought from them and is happy.",
+  "Cash on delivery to my PIN code with an open-box check, or a written return/refund promise from Kashmirwale itself (not the seller) if the embroidery turns out to be machine-made, plus real reviews from buyers I can verify.",
+  "A written return or refund guarantee from Kashmirwale itself plus free shipping or a first-order discount, with cash on delivery for my PIN code.",
+  "A written return or replacement guarantee from Kashmirwale itself, not the seller, plus a cousin or friend in my family group who has already bought from them and is happy with it.",
+  "A clear return or refund promise from Kashmirwale itself, not left to each seller, or cash on delivery on my PIN code for my first order.",
+  "Cash on delivery at my PIN code, or Kashmirwale itself holding the payment and promising a refund if the suit doesn't match the listing.",
+  "Cash on delivery guaranteed for my PIN code plus a fixed return or refund policy backed by Kashmirwale itself, not left to the seller.",
+  "A written return policy that Kashmirwale itself stands behind, plus hundreds of verified reviews with buyers' own photos on each listing.",
+  "Cash on delivery for my PIN code, or Kashmirwale itself guaranteeing a refund and tracked delivery by a date I choose, plus gift-ready packaging.",
+  "Guaranteed cash on delivery or a Kashmirwale-backed refund policy, plus real customer reviews with photos from buyers I can verify.",
+  "A clear written return or refund guarantee from Kashmirwale itself (not the seller) if the piece is not hand-embroidered as listed, plus cash on delivery at my PIN code.",
+  "Cash on delivery for my PIN code plus a written return policy from Kashmirwale itself, and a launch discount or free shipping on my first order.",
+  "A written return or replacement guarantee from Kashmirwale itself, not just the seller, plus COD at my PIN code and real customer video reviews I can forward to the family group.",
+  "Cash on delivery for my PIN code, or payment held by Kashmirwale until I've checked the piece, plus a clear written return policy if it turns out to be machine work.",
+  "A clear international shipping price on the listing plus a written return or refund guarantee from Kashmirwale itself, not the seller, ideally with a first-order discount or free shipping.",
+  "Cash on delivery or payment held until I receive it, with tracked insured shipping and a fixed return policy from Kashmirwale itself rather than whatever the seller decides.",
+  "A written return or refund guarantee from Kashmirwale itself, not the seller, with cash on delivery to my PIN code so I can check the embroidery before paying.",
+  "A written guarantee from Kashmirwale itself, not the seller: full refund if the embroidery is not hand-done, plus a video call where the seller shows the reverse side of the actual piece before I pay.",
+  "Cash on delivery for my PIN code, or Kashmirwale holding the payment and guaranteeing a return, plus a festive discount or free shipping.",
+  "A written return or refund guarantee from Kashmirwale itself, not left to the seller, plus a short video of the actual piece so I could check the handwork before paying.",
+  "Real buyer reviews with photos plus cash on delivery and a written return policy for my PIN code, ideally with a launch discount or free shipping.",
+  "A written, platform-backed return or refund promise if the suit doesn't match the photos, plus a festive-season discount or free shipping.",
+  "Cash on delivery for my PIN code plus a written, fixed return or refund policy backed by Kashmirwale itself, not left to the seller, and some real customer reviews with photos.",
+  "A festive sale with a real discount and free shipping, plus a written return or refund guarantee from Kashmirwale itself, not left to the seller.",
+  "A proper international shipping option with a fixed price and a guaranteed delivery date, plus a written return or refund policy backed by Kashmirwale rather than the individual seller.",
+  "A written return or refund guarantee from Kashmirwale itself, not left to each seller, including for overseas orders, plus a clear international shipping price up front.",
+  "A written return or exchange policy from Kashmirwale itself, not left to each seller, plus an Instagram page with real customer try-on photos and reviews I can check.",
+  "Cash on delivery for my PIN code, or a written return-and-refund promise from Kashmirwale itself rather than whatever the seller agrees on chat, plus a short video of the actual piece before I pay.",
+  "A short video of the actual piece being worked on or shown up close by the named artisan, plus a written money-back promise from Kashmirwale itself (not the seller) if an independent check shows it's machine-made, with a fixed international shipping price up front.",
+  "A written refund policy from Kashmirwale itself, not the seller, that gives my money back if the piece is not hand-embroidered as listed, backed by an authenticity certificate or GI tag I can show my family group.",
+  "A fixed return or refund policy guaranteed by Kashmirwale itself, with checkout and payment through the website (card or PayPal for international orders), not straight to the seller.",
+  "A clear international shipping option with a named tracked courier, a quoted price up front and Kashmirwale itself refunding me if the parcel is lost or the piece isn't as listed.",
+  "A clear, written return or refund policy backed by Kashmirwale itself (not each seller), with cash on delivery available for my PIN code.",
+  "A written, guaranteed return or refund policy backed by Kashmirwale itself (not left to each seller), with a fixed international shipping price shown upfront.",
+  "Cash on delivery for my PIN code with a written promise of full refund if it is not hand-embroidered, plus a short video of the back side of the actual piece I am buying.",
+  "A festive sale with a clear discount and free shipping on a genuine hand-embroidered suit around 4,000 to 5,000, with a written easy-return policy from Kashmirwale itself."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 100
+}

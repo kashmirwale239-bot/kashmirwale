@@ -1,0 +1,13 @@
+{
+  "id": "P086",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I like the idea of a real hand-embroidered Kashmiri suit for a wedding, but I'm not sending ₹7,000-8,000 by UPI to a stranger on WhatsApp from a new site with no reviews. On Myntra I know I can return it; here returns are 'agreed with the seller', which means nothing to me.",
+  "objection": "A new website with no reviews, payment by UPI to an unknown seller, and no fixed return policy. If the suit turns out machine-made or the colour is off right before the function, I have no recourse and no time.",
+  "would_change_my_mind": "Cash on delivery for my PIN code plus a written, fixed return or refund policy backed by Kashmirwale itself, not left to the seller, and some real customer reviews with photos.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4500,
+  "price_expensive": 8000,
+  "price_too_expensive": 12000
+}

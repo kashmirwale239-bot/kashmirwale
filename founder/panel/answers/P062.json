@@ -1,0 +1,13 @@
+{
+  "id": "P062",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "For a wedding outfit with a fixed date I can't gamble on an unknown seller over WhatsApp, with returns only 'agreed in chat' and 4 to 8 days shipping plus stitching time. I'd rather buy from a known boutique or brand where I can see the piece or return it easily.",
+  "objection": "If the suit arrives late, looks different from the photos, or turns out machine-made, who actually stands behind it? 'Returns agreed with the seller' means no real guarantee when the event date is fixed.",
+  "would_change_my_mind": "A written, platform-backed return or refund guarantee with an authenticity promise, plus a guaranteed delivery date (or stitching service) so I could order for a wedding with confidence.",
+  "price_too_cheap": 2500,
+  "price_cheap": 5000,
+  "price_expensive": 12000,
+  "price_too_expensive": 20000
+}

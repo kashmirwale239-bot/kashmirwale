@@ -1,0 +1,13 @@
+{
+  "id": "P089",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm abroad, so shipping is only 'on request' and returns are whatever the seller agrees on WhatsApp. If a ₹8,000 suit turns up looking nothing like the photo, I can't send it back across the world easily. On Myntra or Amazon I know the return will just happen.",
+  "objection": "The suit may not look like the photo, and once I've paid by UPI to a seller I've never met, from overseas, I have no real way to get my money back.",
+  "would_change_my_mind": "A written return or refund guarantee from Kashmirwale itself, not left to each seller, including for overseas orders, plus a clear international shipping price up front.",
+  "price_too_cheap": 2500,
+  "price_cheap": 5000,
+  "price_expensive": 10000,
+  "price_too_expensive": 16000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P073",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not sending ₹7,000 over UPI to a stranger on WhatsApp from a site I've never heard of, with no reviews. On Myntra or Flipkart I get COD and a one-tap return, so I'd rather buy a Kashmiri-style suit there even if it's less authentic.",
+  "objection": "Returns are 'agreed with the seller on WhatsApp' and COD is only for some PIN codes, so if the suit turns out machine-made or the colour is off, I have no real way to get my money back.",
+  "would_change_my_mind": "Guaranteed cash on delivery or a Kashmirwale-backed refund policy, plus real customer reviews with photos from buyers I can verify.",
+  "price_too_cheap": 2000,
+  "price_cheap": 3500,
+  "price_expensive": 6500,
+  "price_too_expensive": 10000
+}

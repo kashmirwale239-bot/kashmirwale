@@ -1,0 +1,13 @@
+{
+  "id": "P028",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "₹6,000 to ₹9,000 is a lot to hand over on WhatsApp to a seller I've never heard of, with no ratings or buyer photos to check. And 'returns agreed with the seller on WhatsApp' just means there's no return policy, so I'll stay on Myntra.",
+  "objection": "There's no written return policy and no real buyer reviews. If the embroidery turns out to be machine-made or the colour is off, I'm stuck haggling with a stranger over chat for my money back.",
+  "would_change_my_mind": "A fixed return policy from Kashmirwale itself, not each seller, plus lots of verified ratings with photos from real buyers on each listing.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 7000,
+  "price_too_expensive": 11000
+}

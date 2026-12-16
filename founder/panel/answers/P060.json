@@ -1,0 +1,13 @@
+{
+  "id": "P060",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've paid good money for 'hand-work' that turned out to be machine embroidery, and a label saying the platform 'checked' it doesn't tell me how. Paying by UPI to a stranger on WhatsApp, with returns 'agreed with the seller', is the opposite of the Myntra-style easy return I rely on for anything over a few thousand.",
+  "objection": "Who actually verifies it is hand-made, and what do I get back if it arrives and it is machine work? Once I've sent UPI to a seller on WhatsApp, I have no leverage.",
+  "would_change_my_mind": "A written hand-made guarantee from Kashmirwale itself with a full refund if it turns out to be machine work, plus a video of the artisan working on my actual piece.",
+  "price_too_cheap": 3000,
+  "price_cheap": 6000,
+  "price_expensive": 15000,
+  "price_too_expensive": 30000
+}

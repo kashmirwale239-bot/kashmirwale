@@ -1,0 +1,13 @@
+{
+  "id": "P040",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I buy expensive outfits for a fixed wedding date, and an unstitched suit still needs tailoring time, so I can't gamble ₹7,000 and two weeks on a new site with no reviews. Paying a stranger by UPI over WhatsApp, with returns 'agreed with the seller', feels like no protection at all if it arrives late or turns out to be machine work.",
+  "objection": "A new website with no reviews, and I pay the seller directly on WhatsApp: if the suit is wrong or late for the wedding, who do I even complain to?",
+  "would_change_my_mind": "A written return or refund policy from Kashmirwale itself, not the seller, plus real customer reviews or a friend who has ordered, and cash on delivery for my PIN code.",
+  "price_too_cheap": 2500,
+  "price_cheap": 5000,
+  "price_expensive": 9000,
+  "price_too_expensive": 14000
+}

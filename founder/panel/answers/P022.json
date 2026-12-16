@@ -1,0 +1,13 @@
+{
+  "id": "P022",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Six to nine thousand on a site I've never heard of, with no reviews, and I have to pay a stranger on WhatsApp by UPI before the suit ships? That's too much to risk. I'd rather wait for a sale on a site I already know.",
+  "objection": "If I pay the seller by UPI and the suit turns out machine-made or never comes, who do I complain to? 'Returns agreed on WhatsApp' sounds like no return policy at all.",
+  "would_change_my_mind": "Cash on delivery for my PIN code, or Kashmirwale holding the payment until I get the suit, plus a written return policy and real customer reviews with photos.",
+  "price_too_cheap": 2000,
+  "price_cheap": 3500,
+  "price_expensive": 5500,
+  "price_too_expensive": 8000
+}

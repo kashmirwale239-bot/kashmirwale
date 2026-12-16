@@ -1,0 +1,13 @@
+{
+  "id": "P065",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've already been burned once by an Instagram suit that looked nothing like the photo, and this is a brand-new site with no reviews asking me to pay a seller by UPI over WhatsApp. Spending ₹6,000 to ₹9,000 of our money on 'trust us, it's hand-made' is not something I'd do in a normal week.",
+  "objection": "Anyone can write 'checked by Kashmirwale' and 'hand-made' on a listing. Who checks Kashmirwale? With UPI upfront and returns only 'agreed with the seller on WhatsApp', if it turns out to be machine work I have no way to get my money back.",
+  "would_change_my_mind": "Cash on delivery to my PIN code with an open-box check, or a written return/refund promise from Kashmirwale itself (not the seller) if the embroidery turns out to be machine-made, plus real reviews from buyers I can verify.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4000,
+  "price_expensive": 6500,
+  "price_too_expensive": 9000
+}

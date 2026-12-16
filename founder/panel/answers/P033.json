@@ -1,0 +1,13 @@
+{
+  "id": "P033",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I loved the embroidery I saw in Srinagar, but paying ₹7,000-8,000 by UPI to a seller I only know from a WhatsApp chat is too risky for me, especially when returns are just 'agreed with the seller'. For a wedding outfit with a fixed date, I can't afford to gamble on a piece that turns out to be machine work or arrives late.",
+  "objection": "A 'hand-made' label and close-up photos can be faked; I have no way to check it is really hand-embroidered, and if it isn't, I don't know who will actually give my money back.",
+  "would_change_my_mind": "Cash on delivery at my PIN code, or a written authenticity guarantee from Kashmirwale itself with a full refund if the embroidery turns out to be machine-made.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4500,
+  "price_expensive": 7500,
+  "price_too_expensive": 11000
+}

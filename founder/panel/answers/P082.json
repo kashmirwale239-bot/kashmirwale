@@ -1,0 +1,13 @@
+{
+  "id": "P082",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd love a real Kashmiri suit, but ₹6,000 to ₹9,000 sent by UPI to a stranger on WhatsApp, with returns 'agreed with the seller', is too risky for me. On Myntra or Amazon I get COD, easy returns and sale discounts.",
+  "objection": "If I pay in advance and the suit turns out to be machine-made or never comes, who do I complain to? 'Verified' doesn't mean much if Kashmirwale isn't holding my money.",
+  "would_change_my_mind": "Cash on delivery for my PIN code, or Kashmirwale holding the payment and guaranteeing a return, plus a festive discount or free shipping.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 6500,
+  "price_too_expensive": 9000
+}

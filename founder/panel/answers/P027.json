@@ -1,0 +1,13 @@
+{
+  "id": "P027",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've been fooled before by an Instagram suit that looked nothing like the photo, and here I'd still be paying a stranger by UPI over WhatsApp with returns only 'agreed with the seller'. For ₹6,000 to ₹9,000, which is a big chunk of our monthly budget, a 'checked by Kashmirwale' line on a site I've never heard of isn't enough for me yet.",
+  "objection": "If the parcel gets lost or the suit turns out to be machine work, I have no one to fight for me except the same seller I already paid on UPI. Returns 'agreed on WhatsApp' sounds like no real return policy at all.",
+  "would_change_my_mind": "Cash on delivery for my PIN code plus a written return or refund promise from Kashmirwale itself (not the seller) if the embroidery isn't hand-made as listed or the parcel doesn't arrive.",
+  "price_too_cheap": 2000,
+  "price_cheap": 3500,
+  "price_expensive": 6000,
+  "price_too_expensive": 9000
+}

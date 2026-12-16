@@ -1,0 +1,13 @@
+{
+  "id": "P035",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "It's a new site with no ratings or buyer photos, and I'd be paying ₹6,000 to ₹9,000 over UPI to a stranger on WhatsApp. I'd rather pay a bit more on Myntra where I know the return will actually happen.",
+  "objection": "Returns are 'agreed with the seller on WhatsApp', which means there's no real return policy. If the suit isn't actually hand-embroidered or looks different from the photos, I have no one to go to.",
+  "would_change_my_mind": "Lots of verified reviews with real customer photos, plus a written return and refund policy that Kashmirwale itself guarantees, not each seller.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4500,
+  "price_expensive": 8000,
+  "price_too_expensive": 12000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P037",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I buy my clothes on Myntra because if I don't like something I just send it back and get a refund. Paying ₹7,000 by UPI to a seller I don't know, with returns sorted out over WhatsApp, isn't a risk I'd take, and I'd also want to know shipping isn't extra.",
+  "objection": "Returns are 'agreed with the seller on WhatsApp'. That means no fixed return policy, and once I've paid by UPI I have no leverage if the colour or work isn't what the photos showed.",
+  "would_change_my_mind": "A clear return and refund policy guaranteed by Kashmirwale itself, not the seller, with cash on delivery or free shipping, plus a festive discount.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 6500,
+  "price_too_expensive": 9000
+}

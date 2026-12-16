@@ -1,0 +1,13 @@
+{
+  "id": "P100",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "It's wedding season and I already buy this way, browse then chat on WhatsApp and pay UPI, so one ₹7,000 to ₹8,000 sozni suit is a small risk for me. The hand-made versus machine-made label is the first thing I'd test, and I'd ask the seller for a video before paying.",
+  "objection": "I've been burned once by a suit that looked nothing like the photo, and 'returns agreed with the seller on WhatsApp' means if it goes wrong I'm arguing with a stranger, not a company.",
+  "would_change_my_mind": "If the seller won't send a live video of the actual piece or won't agree on a return before I pay, I walk away.",
+  "price_too_cheap": 2500,
+  "price_cheap": 5000,
+  "price_expensive": 11000,
+  "price_too_expensive": 18000
+}

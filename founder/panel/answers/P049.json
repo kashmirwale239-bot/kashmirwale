@@ -1,0 +1,13 @@
+{
+  "id": "P049",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I like the idea of a genuine hand-embroidered suit for a wedding, but I will not send ₹7,000 by UPI to a stranger on WhatsApp with returns only 'agreed in chat'. When I have a date to dress for, I cannot risk a fake or a late parcel.",
+  "objection": "Paying in advance to an unknown seller on WhatsApp, with no fixed return policy and nobody to complain to if the suit is machine work or never arrives.",
+  "would_change_my_mind": "Cash on delivery or payment held by Kashmirwale until I receive and check the suit, with a written return policy.",
+  "price_too_cheap": 2500,
+  "price_cheap": 5000,
+  "price_expensive": 9000,
+  "price_too_expensive": 14000
+}
